@@ -22,10 +22,11 @@ All paths inside `index.json` are **relative** to the index URL, making the repo
 This repository is structured for zero-ambiguity ingestion by AI coding agents:
 
 1. [`ai/llms.txt`](./ai/llms.txt) — Compact machine-readable entry point & non-negotiable rules
-2. [`ai/AI-APP-BUILDER-GUIDE.md`](./ai/AI-APP-BUILDER-GUIDE.md) — Step-by-step developer guide (execution modes, `/run/puq/app.sock`, `host.sock`, `X-PUQ-*` headers, `Dockerfile`, `compose.json`)
-3. [`ai/PROMPT-TEMPLATE.md`](./ai/PROMPT-TEMPLATE.md) — Ready-to-copy prompt for building a new `.puqapp`
-4. [`ai/CHECKLIST.md`](./ai/CHECKLIST.md) — Pre-flight pass/fail verification checklist
-5. [`ai/templates/`](./ai/templates/) — Starter `puq-app.json` and `compose.json` for `shared-service`, `shared-personal`, and `per-user-instance`
+2. [`ai/AI-APP-BUILDER-GUIDE.md`](./ai/AI-APP-BUILDER-GUIDE.md) — Step-by-step developer guide for building a PUQ-NAS app
+3. [`ai/AI-REPO-BUILDER-GUIDE.md`](./ai/AI-REPO-BUILDER-GUIDE.md) — Step-by-step guide for creating & hosting a custom PUQ-NAS App Repository (`index.json`)
+4. [`ai/PROMPT-TEMPLATE.md`](./ai/PROMPT-TEMPLATE.md) — Ready-to-copy prompt for building a new `.puqapp`
+5. [`ai/CHECKLIST.md`](./ai/CHECKLIST.md) — Pre-flight pass/fail verification checklist
+6. [`ai/templates/`](./ai/templates/) — Starter `puq-app.json` and `compose.json` for `shared-service`, `shared-personal`, and `per-user-instance`
 
 ---
 

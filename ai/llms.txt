@@ -3,11 +3,13 @@
 > Build native containerized applications (.puqapp) for PUQ-NAS.
 
 ## Read in Order
-1. ai/AI-APP-BUILDER-GUIDE.md — Complete step-by-step instructions, UDS API contracts, Dockerfile & compose.json rules, pitfalls.
-2. sdk/schema/puq-app.schema.json — Canonical JSON Schema (Draft 2020-12) for puq-app.json.
-3. ai/CHECKLIST.md — Pre-flight pass/fail verification checklist.
-4. ai/templates/ — Starter JSON manifests for shared-service, shared-personal, and per-user-instance modes.
-5. sdk/PUQ-APP-DEVELOPER-GUIDE.md — Full reference specification.
+1. ai/AI-APP-BUILDER-GUIDE.md — Complete step-by-step instructions for building a PUQ-NAS app (.puqapp), UDS API contracts, Dockerfile & compose.json rules, pitfalls.
+2. ai/AI-REPO-BUILDER-GUIDE.md — Step-by-step guide for creating and hosting a custom PUQ-NAS App Repository (self-contained index.json).
+3. sdk/schema/puq-app.schema.json — Canonical JSON Schema (Draft 2020-12) for puq-app.json.
+4. sdk/schema/index.schema.json — Canonical JSON Schema (Draft 2020-12) for index.json.
+5. ai/CHECKLIST.md — Pre-flight pass/fail verification checklist.
+6. ai/templates/ — Starter JSON manifests for shared-service, shared-personal, and per-user-instance modes.
+7. sdk/PUQ-APP-DEVELOPER-GUIDE.md — Full reference specification.
 
 ## Non-Negotiable Rules
 - Canonical JSON ONLY (`puq-app.json`, `compose.json`, `locales/en.json`). NEVER use YAML.
