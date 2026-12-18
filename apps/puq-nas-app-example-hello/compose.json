@@ -1,0 +1,25 @@
+{
+  "services": {
+    "app": {
+      "image": "puqcloud/puq-nas-app-example-hello:dev",
+      "restart": "unless-stopped",
+      "labels": {
+        "io.puqnas.app.id": "puq-nas-app-example-hello",
+        "io.puqnas.app.role": "primary"
+      },
+      "environment": {
+        "GREETING_PREFIX": "${GREETING_PREFIX:-Welcome to PUQ-NAS}"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/puq-app",
+          "-healthcheck"
+        ],
+        "interval": "15s",
+        "timeout": "5s",
+        "retries": 3
+      }
+    }
+  }
+}

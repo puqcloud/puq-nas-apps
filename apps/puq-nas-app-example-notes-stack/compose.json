@@ -1,0 +1,53 @@
+{
+  "services": {
+    "db": {
+      "image": "puqcloud/puq-nas-app-example-notes-stack:dev",
+      "command": [
+        "-mode=stack-db"
+      ],
+      "restart": "unless-stopped",
+      "labels": {
+        "io.puqnas.app.id": "puq-nas-app-example-notes-stack",
+        "io.puqnas.app.role": "auxiliary"
+      }
+    },
+    "worker": {
+      "image": "puqcloud/puq-nas-app-example-notes-stack:dev",
+      "command": [
+        "-mode=stack-worker"
+      ],
+      "depends_on": [
+        "db"
+      ],
+      "restart": "unless-stopped",
+      "labels": {
+        "io.puqnas.app.id": "puq-nas-app-example-notes-stack",
+        "io.puqnas.app.role": "auxiliary"
+      }
+    },
+    "web": {
+      "image": "puqcloud/puq-nas-app-example-notes-stack:dev",
+      "command": [
+        "-mode=stack-web"
+      ],
+      "depends_on": [
+        "db"
+      ],
+      "restart": "unless-stopped",
+      "labels": {
+        "io.puqnas.app.id": "puq-nas-app-example-notes-stack",
+        "io.puqnas.app.role": "primary"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/puq-app",
+          "-healthcheck"
+        ],
+        "interval": "15s",
+        "timeout": "5s",
+        "retries": 3
+      }
+    }
+  }
+}

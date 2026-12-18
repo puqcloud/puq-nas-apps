@@ -1,0 +1,26 @@
+{
+  "services": {
+    "probe": {
+      "image": "puqcloud/puq-nas-app-example-port-probe:dev",
+      "command": [
+        "-mode",
+        "port-probe"
+      ],
+      "restart": "unless-stopped",
+      "labels": {
+        "io.puqnas.app.id": "puq-nas-app-example-port-probe",
+        "io.puqnas.app.role": "primary"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/puq-app",
+          "-healthcheck"
+        ],
+        "interval": "15s",
+        "timeout": "3s",
+        "retries": 3
+      }
+    }
+  }
+}
