@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "id": "puq-dev",
+    "name": "PUQ-NAS Dev & Example Apps",
+    "description": "Development and reference example applications for PUQ-NAS App Center.",
+    "maintainer": "PUQcloud",
+    "url": "https://github.com/puqcloud/puq-nas-apps",
+    "channel": "dev"
+  },
+  "updated_at": "2026-12-18T03:08:29Z",
+  "apps": [
+    {
+      "id": "puq-nas-app-example-cloud-workspace",
+      "name": "Example: Cloud Workspace",
+      "version": "1.0.0",
+      "min_puqnas_version": "1.0.0",
+      "category": "Productivity",
+      "developer": "PUQcloud",
+      "description": "Reference multi-user (per-user-instance) PUQ App spawning an isolated Docker container and Btrfs subvolume per user, with idle Auto-Sleep and an Admin Fleet Manager.",
+      "execution_mode": "per-user-instance",
+      "docker_access": "none",
+      "beta": true,
+      "icon_url": "https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/icons/puq-nas-app-example-cloud-workspace.svg",
+      "package_url": "https://github.com/puqcloud/puq-nas-app-example-cloud-workspace/releases/download/v1.0.0/puq-nas-app-example-cloud-workspace-1.0.0-dev.puqapp",
+      "sha256": "6f1f28fd679ee1635d9c5f812438b17e96ac1397a0414d7083edbd9d7f43f7c9",
+      "size_bytes": 13767,
+      "source_url": "https://github.com/puqcloud/puq-nas-app-example-cloud-workspace",
+      "updated_at": "2026-12-18T03:08:25Z",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "proprietary": false
+      },
+      "windows": [
+        {
+          "id": "main",
+          "title": "Cloud Workspace",
+          "path": "/",
+          "role": "user",
+          "icon": "assets/app-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 880,
+          "default_height": 620
+        },
+        {
+          "id": "admin",
+          "title": "Workspace Fleet Admin",
+          "path": "/admin/",
+          "role": "admin",
+          "icon": "assets/admin-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 940,
+          "default_height": 640
+        }
+      ],
+      "storage_slots": [
+        {
+          "id": "workspace",
+          "label": "Per-User Workspace Storage",
+          "description": "Isolated per-user Btrfs directory mounted at /puq/slots/workspace.",
+          "container_path": "/puq/slots/workspace",
+          "tier_hint": "flash",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "puq-nas-app-example-hello",
+      "name": "Example: Hello PUQ App",
+      "version": "1.0.0",
+      "min_puqnas_version": "1.0.0",
+      "category": "Utilities",
+      "developer": "PUQcloud",
+      "description": "Minimal reference PUQ-NAS application demonstrating UDS IPC, multi-window routing, storage slots, tray, widget, i18n, and Task Scheduler integration.",
+      "execution_mode": "shared-personal",
+      "docker_access": "none",
+      "beta": true,
+      "icon_url": "https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/icons/puq-nas-app-example-hello.svg",
+      "package_url": "https://github.com/puqcloud/puq-nas-app-example-hello/releases/download/v1.0.0/puq-nas-app-example-hello-1.0.0-dev.puqapp",
+      "sha256": "e13ed32233636b844e0d4d224906cebf6f9daeb35e2fe1428847f445b03fb4a2",
+      "size_bytes": 14047,
+      "source_url": "https://github.com/puqcloud/puq-nas-app-example-hello",
+      "updated_at": "2026-12-18T03:08:27Z",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "proprietary": false
+      },
+      "windows": [
+        {
+          "id": "main",
+          "title": "Hello PUQ App",
+          "path": "/",
+          "role": "user",
+          "icon": "assets/app-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 860,
+          "default_height": 600
+        },
+        {
+          "id": "admin",
+          "title": "Hello PUQ Admin",
+          "path": "/admin/",
+          "role": "admin",
+          "icon": "assets/admin-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 820,
+          "default_height": 560
+        }
+      ],
+      "storage_slots": [
+        {
+          "id": "data",
+          "label": "Application Data",
+          "description": "Persistent state and SQLite/JSON files.",
+          "container_path": "/puq/slots/data",
+          "tier_hint": "flash",
+          "required": true
+        }
+      ],
+      "config_schema": [
+        {
+          "key": "GREETING_PREFIX",
+          "label": "Greeting Prefix",
+          "description": "Prefix displayed in the main application window.",
+          "type": "string",
+          "required": false,
+          "default": "Welcome to PUQ-NAS"
+        }
+      ]
+    },
+    {
+      "id": "puq-nas-app-example-notes-stack",
+      "name": "Example: Stack Notes",
+      "version": "1.0.0",
+      "min_puqnas_version": "1.0.0",
+      "category": "Developer Tools",
+      "developer": "PUQcloud",
+      "description": "Reference 3-container Docker Compose PUQ App (web + db + worker) demonstrating isolated internal bridge networking, worker secret isolation, and live container topology.",
+      "execution_mode": "shared-service",
+      "docker_access": "none",
+      "beta": true,
+      "icon_url": "https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/icons/puq-nas-app-example-notes-stack.svg",
+      "package_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack/releases/download/v1.0.0/puq-nas-app-example-notes-stack-1.0.0-dev.puqapp",
+      "sha256": "473cf9ee695992dd12214f1924d2c2ff9e8cb00929927b8aeb9735df61648cea",
+      "size_bytes": 13752,
+      "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
+      "updated_at": "2026-12-18T03:08:28Z",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "proprietary": false
+      },
+      "windows": [
+        {
+          "id": "main",
+          "title": "Stack Notes",
+          "path": "/",
+          "role": "user",
+          "icon": "assets/app-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 900,
+          "default_height": 620
+        },
+        {
+          "id": "admin",
+          "title": "Stack Topology Admin",
+          "path": "/admin/",
+          "role": "admin",
+          "icon": "assets/admin-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 900,
+          "default_height": 620
+        }
+      ],
+      "storage_slots": [
+        {
+          "id": "db",
+          "label": "Database Storage",
+          "description": "Persistent storage slot for the db container.",
+          "container_path": "/puq/slots/db",
+          "tier_hint": "flash",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "puq-nas-app-example-port-probe",
+      "name": "Example: Port Probe",
+      "version": "1.0.0",
+      "min_puqnas_version": "1.0.0",
+      "category": "Networking",
+      "developer": "PUQcloud",
+      "description": "Reference PUQ App demonstrating configurable host TCP port forwarding, live port reassignment events, persistent telemetry storage, and Log Center stdout streaming.",
+      "execution_mode": "shared-service",
+      "docker_access": "none",
+      "beta": true,
+      "icon_url": "https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/icons/puq-nas-app-example-port-probe.svg",
+      "package_url": "https://github.com/puqcloud/puq-nas-app-example-port-probe/releases/download/v1.0.0/puq-nas-app-example-port-probe-1.0.0-dev.puqapp",
+      "sha256": "470eb27a49456e6fca47bd1dfea10fd9f2e66e463e07f4ec3b9dee1f8bca6bf7",
+      "size_bytes": 13842,
+      "source_url": "https://github.com/puqcloud/puq-nas-app-example-port-probe",
+      "updated_at": "2026-12-18T03:08:29Z",
+      "release_notes": [
+        "1.0.0: Exposes configurable host TCP port 18090 -> container 8090/tcp with live port.changed updates."
+      ],
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "proprietary": false
+      },
+      "windows": [
+        {
+          "id": "main",
+          "title": "Port Probe",
+          "path": "/",
+          "role": "user",
+          "icon": "assets/app-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 760,
+          "default_height": 540
+        },
+        {
+          "id": "admin",
+          "title": "Port Probe Admin",
+          "path": "/admin/",
+          "role": "admin",
+          "icon": "assets/admin-icon.svg",
+          "main_menu": true,
+          "open_mode": "both",
+          "default_open_mode": "window",
+          "default_width": 780,
+          "default_height": 560
+        }
+      ],
+      "storage_slots": [
+        {
+          "id": "data",
+          "label": "Probe Telemetry Data",
+          "container_path": "/puq/slots/data",
+          "tier_hint": "any",
+          "required": true
+        }
+      ],
+      "ports": [
+        {
+          "id": "http_probe",
+          "protocol": "tcp",
+          "container_port": 8090,
+          "default_host_port": 18090,
+          "configurable": true,
+          "description": "Direct HTTP/TCP Probe Listener"
+        }
+      ]
+    }
+  ]
+}

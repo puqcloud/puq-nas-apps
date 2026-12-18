@@ -1,0 +1,17 @@
+# PUQ-NAS AppSDK — AI Agent Entry Point
+
+> Build native containerized applications (.puqapp) for PUQ-NAS.
+
+## Read in Order
+1. ai/AI-APP-BUILDER-GUIDE.md — Complete step-by-step instructions, UDS API contracts, Dockerfile & compose.json rules, pitfalls.
+2. sdk/schema/puq-app.schema.json — Canonical JSON Schema (Draft 2020-12) for puq-app.json.
+3. ai/CHECKLIST.md — Pre-flight pass/fail verification checklist.
+4. ai/templates/ — Starter JSON manifests for shared-service, shared-personal, and per-user-instance modes.
+5. sdk/PUQ-APP-DEVELOPER-GUIDE.md — Full reference specification.
+
+## Non-Negotiable Rules
+- Canonical JSON ONLY (`puq-app.json`, `compose.json`, `locales/en.json`). NEVER use YAML.
+- Target Docker platform: `linux/amd64`. Pin exact image versions in release `compose.json` (never `:latest`).
+- `primary_service` MUST listen on Unix Domain Socket `/run/puq/app.sock` and implement `/_puq/v1/health`, `/_puq/v1/activity`, `/_puq/v1/state`, and `/_puq/v1/events`.
+- Use `X-PUQ-*` headers for auth/theme/language, relative asset paths (`./...`), and `storage_slots` / `folder_access` instead of hardcoded host paths or ports.
+- Strictly English-only UI/code strings and Clean-Room (zero third-party proprietary NAS brand names).

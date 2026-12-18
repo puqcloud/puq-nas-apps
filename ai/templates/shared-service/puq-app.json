@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "puq-nas-app-template-service",
+  "name": "Template Shared Service",
+  "version": "1.0.0",
+  "min_puqnas_version": "1.0.0",
+  "developer": "PUQcloud",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "proprietary": false
+  },
+  "category": "Utilities",
+  "description": "Starter template for a shared-service PUQ-NAS application.",
+  "icon": "assets/icon.svg",
+  "primary_service": "app",
+  "execution_mode": "shared-service",
+  "storage_slots": [
+    {
+      "id": "data",
+      "label": "Application Data",
+      "description": "Persistent application data.",
+      "container_path": "/puq/slots/data",
+      "tier_hint": "flash",
+      "required": true
+    }
+  ],
+  "folder_access": {
+    "mount_user_home": false,
+    "mount_user_permitted_shares": false,
+    "shared_folders": []
+  },
+  "windows": [
+    {
+      "id": "main",
+      "title": "Application",
+      "path": "/",
+      "role": "user",
+      "icon": "assets/app-icon.svg",
+      "main_menu": true,
+      "open_mode": "both",
+      "default_open_mode": "window",
+      "default_width": 900,
+      "default_height": 620
+    },
+    {
+      "id": "admin",
+      "title": "Application Admin",
+      "path": "/admin/",
+      "role": "admin",
+      "icon": "assets/admin-icon.svg",
+      "main_menu": true,
+      "open_mode": "both",
+      "default_open_mode": "window",
+      "default_width": 860,
+      "default_height": 580
+    }
+  ],
+  "permissions": [],
+  "docker_access": "none",
+  "locales": ["en"]
+}

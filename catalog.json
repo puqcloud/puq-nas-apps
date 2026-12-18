@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "id": "puq-official",
+    "name": "PUQ-NAS Official Apps",
+    "description": "Official stable applications for PUQ-NAS App Center.",
+    "maintainer": "PUQcloud",
+    "url": "https://github.com/puqcloud/puq-nas-apps",
+    "channel": "stable"
+  },
+  "updated_at": "2026-12-17T22:00:00Z",
+  "apps": []
+}

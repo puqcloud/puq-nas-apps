@@ -1,0 +1,18 @@
+{
+  "services": {
+    "workspace": {
+      "image": "puqcloud/puq-nas-app-template-workspace:1.0.0",
+      "restart": "no",
+      "labels": {
+        "io.puqnas.app.id": "puq-nas-app-template-workspace",
+        "io.puqnas.app.role": "primary"
+      },
+      "healthcheck": {
+        "test": ["CMD", "/puq-app", "-healthcheck"],
+        "interval": "15s",
+        "timeout": "5s",
+        "retries": 3
+      }
+    }
+  }
+}

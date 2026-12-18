@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "puq-nas-app-template-workspace",
+  "name": "Template Per-User Instance",
+  "version": "1.0.0",
+  "min_puqnas_version": "1.0.0",
+  "developer": "PUQcloud",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "proprietary": false
+  },
+  "category": "Productivity",
+  "description": "Starter template for a per-user-instance PUQ-NAS application with Auto-Sleep.",
+  "icon": "assets/icon.svg",
+  "primary_service": "workspace",
+  "execution_mode": "per-user-instance",
+  "instance_policy": {
+    "default_idle_sleep_minutes": 15,
+    "allow_admin_override": true,
+    "delete_user_data_on_user_delete": true
+  },
+  "storage_slots": [
+    {
+      "id": "workspace",
+      "label": "Per-User Workspace Storage",
+      "description": "Isolated per-user storage mounted at /puq/slots/workspace.",
+      "container_path": "/puq/slots/workspace",
+      "tier_hint": "flash",
+      "required": true
+    }
+  ],
+  "windows": [
+    {
+      "id": "main",
+      "title": "Workspace",
+      "path": "/",
+      "role": "user",
+      "icon": "assets/app-icon.svg",
+      "main_menu": true,
+      "open_mode": "both",
+      "default_open_mode": "window",
+      "default_width": 900,
+      "default_height": 620
+    },
+    {
+      "id": "admin",
+      "title": "Workspace Fleet Admin",
+      "path": "/admin/",
+      "role": "admin",
+      "icon": "assets/admin-icon.svg",
+      "main_menu": true,
+      "open_mode": "both",
+      "default_open_mode": "window",
+      "default_width": 940,
+      "default_height": 640
+    }
+  ],
+  "permissions": ["instances.manage", "users.read"],
+  "docker_access": "none",
+  "locales": ["en"]
+}
