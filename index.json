@@ -7,11 +7,11 @@
     "maintainer": "PUQcloud",
     "channel": "dev"
   },
-  "updated_at": "2026-12-18T04:30:17Z",
+  "updated_at": "2026-12-18T04:40:25Z",
   "apps": [
     {
       "id": "puq-nas-app-example-cloud-workspace",
-      "updated_at": "2026-12-18T04:30:17Z",
+      "updated_at": "2026-12-18T04:40:25Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-cloud-workspace",
       "icons": {
         "package": "apps/puq-nas-app-example-cloud-workspace/assets/icon.svg",
@@ -118,7 +118,7 @@
     },
     {
       "id": "puq-nas-app-example-hello",
-      "updated_at": "2026-12-18T04:30:17Z",
+      "updated_at": "2026-12-18T04:40:25Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-hello",
       "icons": {
         "package": "apps/puq-nas-app-example-hello/assets/icon.svg",
@@ -257,7 +257,7 @@
     },
     {
       "id": "puq-nas-app-example-notes-stack",
-      "updated_at": "2026-12-18T04:30:17Z",
+      "updated_at": "2026-12-18T04:40:25Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
       "icons": {
         "package": "apps/puq-nas-app-example-notes-stack/assets/icon.svg",
@@ -384,7 +384,7 @@
     },
     {
       "id": "puq-nas-app-example-port-probe",
-      "updated_at": "2026-12-18T04:30:17Z",
+      "updated_at": "2026-12-18T04:40:25Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-port-probe",
       "icons": {
         "package": "apps/puq-nas-app-example-port-probe/assets/icon.svg",
