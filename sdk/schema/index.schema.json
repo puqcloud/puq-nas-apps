@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://puqcloud.com/schemas/index.schema.json",
+  "title": "PUQ-NAS Application Repository Index (index.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository", "updated_at", "apps"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "maintainer", "channel"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,48}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "maintainer": { "type": "string", "minLength": 1 },
+        "channel": { "type": "string", "enum": ["stable", "dev"] }
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "updated_at", "icons", "manifest", "compose", "locales"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,48}$" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "source_url": { "type": "string", "pattern": "^https://" },
+          "icons": {
+            "type": "object",
+            "required": ["package"],
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^apps/[a-z0-9-]+/assets/.+\\.(svg|png)$"
+            }
+          },
+          "manifest": { "type": "object" },
+          "compose": { "type": "object" },
+          "locales": {
+            "type": "object",
+            "additionalProperties": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}

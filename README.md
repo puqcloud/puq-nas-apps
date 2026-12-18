@@ -1,15 +1,19 @@
 # PUQ-NAS Apps Catalog & SDK (`puq-nas-apps`)
 
-Official application catalog, JSON schemas, reference examples, and AI-ready developer SDK for **PUQ-NAS** (`GNU GPL v3.0`).
+Official self-contained application repository, JSON schemas, reference examples, and AI-ready developer SDK for **PUQ-NAS** (`GNU GPL v3.0`).
 
 ---
 
 ## App Center Repository URLs
 
-- **Official Stable Catalog (default in PUQ-NAS):**
-  `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/catalog.json`
-- **Dev & Example Catalog (add in `App Center -> Settings -> Package Sources`):**
-  `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/catalog-dev.json`
+All paths inside `index.json` are **relative** to the index URL, making the repository completely portable across GitHub, internal GitLab, or custom HTTPS mirrors.
+
+- **Official Stable Catalog (`main` branch, default in PUQ-NAS):**
+  `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/index.json`
+- **Dev & Example Catalog (`dev` branch, GitHub):**
+  `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/dev/index.json`
+- **Dev & Example Catalog (`dev` branch, Internal GitLab):**
+  `https://git.puq.info/puq-nas/puq-nas-apps/-/raw/dev/index.json`
 
 ---
 
@@ -25,7 +29,7 @@ This repository is structured for zero-ambiguity ingestion by AI coding agents:
 
 ---
 
-## Reference Example Applications
+## Reference Example Applications (`dev` branch)
 
 | Application | Execution Mode | Key Features | Source |
 | :--- | :--- | :--- | :--- |
@@ -40,16 +44,17 @@ This repository is structured for zero-ambiguity ingestion by AI coding agents:
 
 ```text
 puq-nas-apps/
-├── catalog.json                    # Official stable application index
-├── catalog-dev.json                # Development & example application index
-├── icons/                          # SVG icons referenced by catalog entries
+├── index.json                      # Self-contained repository index (inline manifest, compose, locales + relative icon paths)
+├── apps/<app_id>/                  # Per-app package metadata (puq-app.json, compose.json, locales/, assets/)
 ├── sdk/
 │   ├── PUQ-APP-DEVELOPER-GUIDE.md  # Full AppSDK v1 specification
 │   └── schema/
 │       ├── puq-app.schema.json     # Draft 2020-12 JSON Schema for puq-app.json
-│       └── catalog.schema.json     # Draft 2020-12 JSON Schema for catalog.json
+│       └── index.schema.json       # Draft 2020-12 JSON Schema for index.json
 └── ai/                             # AI agent guides, prompts, checklists, and templates
 ```
+
+> **Offline Installation (`Manual Install`):** `.puqapp` archives (`tar.gz` of `apps/<app_id>/`) are supported for offline installation and local testing.
 
 ## License
 

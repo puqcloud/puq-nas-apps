@@ -111,3 +111,10 @@ If your app needs direct TCP/UDP ports (e.g. streaming, game server):
 - **NEVER** write non-English strings in source code, `puq-app.json`, or `locales/en.json`.
 - **NEVER** mention third-party proprietary NAS brand names.
 - **NEVER** bind `0.0.0.0:8080` for the web UI instead of `/run/puq/app.sock`.
+
+---
+
+## 8. Catalog Distribution (`index.json` & `.puqapp`)
+
+- **Online App Center:** Apps are distributed via a self-contained `index.json` (`sdk/schema/index.schema.json`) in `puq-nas-apps` (`main` branch for stable, `dev` branch for development/examples). All icon paths are relative (`apps/<app_id>/assets/*.svg`), and `manifest`, `compose`, and `locales` are embedded directly in `index.json`.
+- **Offline `Manual Install`:** Package `package/` as `<app_id>-<version>.puqapp` (`tar -czf <app_id>-<version>.puqapp -C package .`).

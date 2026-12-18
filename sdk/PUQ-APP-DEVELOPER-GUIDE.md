@@ -258,3 +258,12 @@ Before submitting or installing:
 2. Ensure `compose.json` is valid JSON, sets `io.puqnas.app.id` / `io.puqnas.app.role`, and does not mount host system paths.
 3. Verify `primary_service` listens on `/run/puq/app.sock` and responds `200` on `GET /_puq/v1/health` and `GET /_puq/v1/activity`.
 4. Verify all UI/code strings are strictly English (with translations in `locales/*.json`) and contain zero third-party proprietary NAS brand names.
+
+---
+
+## 11. Online Catalog Distribution (`index.json`)
+
+Online **PUQ-NAS App Center** repositories use a self-contained `index.json` (validated against `sdk/schema/index.schema.json`) with **relative paths**:
+- Official stable catalog (`main` branch): `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/index.json`
+- Dev / example catalog (`dev` branch): `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/dev/index.json`
+- Each app entry embeds `manifest` (`puq-app.json`), `compose` (`compose.json`), `locales`, and relative `icons` paths (`apps/<app_id>/assets/...`). `.puqapp` archives are used for offline `Manual Install`.
