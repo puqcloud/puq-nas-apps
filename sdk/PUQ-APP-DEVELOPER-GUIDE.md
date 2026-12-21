@@ -213,6 +213,8 @@ Environment variables injected into `primary_service`:
 | `POST /_puq/v1/tray/action` | If tray | Handles tray menu click `{"uid":1000,"action":"..."}`. |
 | `POST /_puq/v1/tasks/{task_id}/run` | If tasks | Executes a `scheduled_tasks` entry triggered by `Task Scheduler`. |
 | `POST /_puq/v1/events` | Yes | Receives host events: `port.changed`, `shares.updated`, `locale.changed`, `theme.changed`, `display.switched`, `user.deleted`, `system.pre_shutdown`. |
+| `GET /api/tray/status` | If `tray.enabled` | Per-user taskbar tray status (`visible`, `icon_id`, `badge`, `menu_mode`, `menu`, `toast`). |
+| `POST /api/tray/action` | If `tray.enabled` | Handles declarative tray menu `action`, `toggle`, and `submenu` clicks (`{"action_id":"...","payload":{...}}`). |
 
 ### 7.2. Host Endpoints (`host.sock` — called by App with `Authorization: Bearer <PUQ_APP_TOKEN>`)
 | Method & Path | Required Permission | Purpose |

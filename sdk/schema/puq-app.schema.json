@@ -354,6 +354,32 @@
     "beta": {
       "type": "boolean",
       "default": false
+    },
+    "tray": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "icon": { "type": "string" },
+        "icons": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "tooltip": { "type": "string" },
+        "status_endpoint": { "type": "string", "pattern": "^/" },
+        "action_endpoint": { "type": "string", "pattern": "^/" },
+        "popover_url": { "type": "string", "pattern": "^/" },
+        "popover_size": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": { "type": "integer", "minimum": 240, "maximum": 480 },
+            "height": { "type": "integer", "minimum": 160, "maximum": 600 }
+          }
+        },
+        "poll_interval_sec": { "type": "integer", "minimum": 5 },
+        "default_window": { "type": "string" }
+      }
     }
   }
 }
