@@ -7,11 +7,11 @@
     "maintainer": "PUQcloud",
     "channel": "dev"
   },
-  "updated_at": "2026-12-18T04:40:25Z",
+  "updated_at": "2026-12-21T23:45:35Z",
   "apps": [
     {
       "id": "puq-nas-app-example-cloud-workspace",
-      "updated_at": "2026-12-18T04:40:25Z",
+      "updated_at": "2026-12-21T23:45:35Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-cloud-workspace",
       "icons": {
         "package": "apps/puq-nas-app-example-cloud-workspace/assets/icon.svg",
@@ -118,12 +118,16 @@
     },
     {
       "id": "puq-nas-app-example-hello",
-      "updated_at": "2026-12-18T04:40:25Z",
+      "updated_at": "2026-12-21T23:45:35Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-hello",
       "icons": {
         "package": "apps/puq-nas-app-example-hello/assets/icon.svg",
         "main": "apps/puq-nas-app-example-hello/assets/app-icon.svg",
-        "admin": "apps/puq-nas-app-example-hello/assets/admin-icon.svg"
+        "admin": "apps/puq-nas-app-example-hello/assets/admin-icon.svg",
+        "tray:default": "apps/puq-nas-app-example-hello/assets/tray-idle.svg",
+        "tray:idle": "apps/puq-nas-app-example-hello/assets/tray-idle.svg",
+        "tray:syncing": "apps/puq-nas-app-example-hello/assets/tray-syncing.svg",
+        "tray:paused": "apps/puq-nas-app-example-hello/assets/tray-paused.svg"
       },
       "manifest": {
         "schema_version": "1.0",
@@ -204,6 +208,25 @@
             }
           ]
         },
+        "tray": {
+          "enabled": true,
+          "icon": "assets/tray-idle.svg",
+          "icons": {
+            "idle": "assets/tray-idle.svg",
+            "syncing": "assets/tray-syncing.svg",
+            "paused": "assets/tray-paused.svg"
+          },
+          "tooltip": "Hello PUQ App",
+          "status_endpoint": "/api/tray/status",
+          "action_endpoint": "/api/tray/action",
+          "popover_url": "/tray-popover",
+          "popover_size": {
+            "width": 320,
+            "height": 260
+          },
+          "poll_interval_sec": 10,
+          "default_window": "main"
+        },
         "config_schema": [
           {
             "key": "GREETING_PREFIX",
@@ -257,7 +280,7 @@
     },
     {
       "id": "puq-nas-app-example-notes-stack",
-      "updated_at": "2026-12-18T04:40:25Z",
+      "updated_at": "2026-12-21T23:45:35Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
       "icons": {
         "package": "apps/puq-nas-app-example-notes-stack/assets/icon.svg",
@@ -384,7 +407,7 @@
     },
     {
       "id": "puq-nas-app-example-port-probe",
-      "updated_at": "2026-12-18T04:40:25Z",
+      "updated_at": "2026-12-21T23:45:35Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-port-probe",
       "icons": {
         "package": "apps/puq-nas-app-example-port-probe/assets/icon.svg",
