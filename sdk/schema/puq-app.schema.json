@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://puqcloud.com/schemas/puq-app.schema.json",
+  "$id": "https://puqsoftware.com/schemas/puq-app.schema.json",
   "title": "PUQ-NAS Application Manifest (puq-app.json)",
   "type": "object",
   "additionalProperties": false,

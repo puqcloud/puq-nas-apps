@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "repository": {
     "id": "puq-dev",
-    "name": "PUQ-NAS Dev & Example Apps",
+    "name": "PUQ Software Dev",
     "description": "Development and reference example applications for PUQ-NAS App Center.",
-    "maintainer": "PUQcloud",
+    "maintainer": "PUQ Software",
     "channel": "dev"
   },
-  "updated_at": "2026-12-21T23:45:35Z",
+  "updated_at": "2026-12-22T00:19:30Z",
   "apps": [
     {
       "id": "puq-nas-app-example-cloud-workspace",
-      "updated_at": "2026-12-21T23:45:35Z",
+      "updated_at": "2026-12-22T00:19:30Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-cloud-workspace",
       "icons": {
         "package": "apps/puq-nas-app-example-cloud-workspace/assets/icon.svg",
@@ -24,7 +24,7 @@
         "name": "Example: Cloud Workspace",
         "version": "1.0.0",
         "min_puqnas_version": "1.0.0",
-        "developer": "PUQcloud",
+        "developer": "PUQ Software",
         "license": {
           "spdx": "GPL-3.0-or-later",
           "proprietary": false
@@ -118,7 +118,7 @@
     },
     {
       "id": "puq-nas-app-example-hello",
-      "updated_at": "2026-12-21T23:45:35Z",
+      "updated_at": "2026-12-22T00:19:30Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-hello",
       "icons": {
         "package": "apps/puq-nas-app-example-hello/assets/icon.svg",
@@ -135,7 +135,7 @@
         "name": "Example: Hello PUQ App",
         "version": "1.0.0",
         "min_puqnas_version": "1.0.0",
-        "developer": "PUQcloud",
+        "developer": "PUQ Software",
         "license": {
           "spdx": "GPL-3.0-or-later",
           "proprietary": false
@@ -280,7 +280,7 @@
     },
     {
       "id": "puq-nas-app-example-notes-stack",
-      "updated_at": "2026-12-21T23:45:35Z",
+      "updated_at": "2026-12-22T00:19:30Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
       "icons": {
         "package": "apps/puq-nas-app-example-notes-stack/assets/icon.svg",
@@ -293,7 +293,7 @@
         "name": "Example: Stack Notes",
         "version": "1.0.0",
         "min_puqnas_version": "1.0.0",
-        "developer": "PUQcloud",
+        "developer": "PUQ Software",
         "license": {
           "spdx": "GPL-3.0-or-later",
           "proprietary": false
@@ -407,7 +407,7 @@
     },
     {
       "id": "puq-nas-app-example-port-probe",
-      "updated_at": "2026-12-21T23:45:35Z",
+      "updated_at": "2026-12-22T00:19:30Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-port-probe",
       "icons": {
         "package": "apps/puq-nas-app-example-port-probe/assets/icon.svg",
@@ -421,7 +421,7 @@
         "version": "1.0.0",
         "min_puqnas_version": "1.0.0",
         "category": "Networking",
-        "developer": "PUQcloud",
+        "developer": "PUQ Software",
         "license": {
           "spdx": "GPL-3.0-or-later",
           "proprietary": false
