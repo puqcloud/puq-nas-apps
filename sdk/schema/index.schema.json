@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://puqcloud.com/schemas/index.schema.json",
+  "$id": "https://puqsoftware.com/schemas/index.schema.json",
   "title": "PUQ-NAS Application Repository Index (index.json)",
   "type": "object",
   "additionalProperties": false,
