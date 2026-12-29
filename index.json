@@ -7,6 +7,152 @@
     "maintainer": "PUQ Software",
     "channel": "stable"
   },
-  "updated_at": "2026-12-22T00:19:13Z",
-  "apps": []
+  "updated_at": "2026-12-29T02:21:03Z",
+  "apps": [
+    {
+      "id": "puq-nas-app-example-notes-stack",
+      "updated_at": "2026-12-29T02:21:03Z",
+      "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
+      "icons": {
+        "package": "apps/puq-nas-app-example-notes-stack/assets/icon.svg",
+        "main": "apps/puq-nas-app-example-notes-stack/assets/app-icon.svg",
+        "admin": "apps/puq-nas-app-example-notes-stack/assets/admin-icon.svg"
+      },
+      "manifest": {
+        "schema_version": "1.0",
+        "id": "puq-nas-app-example-notes-stack",
+        "name": "Example: Stack Notes",
+        "version": "1.0.0",
+        "min_puqnas_version": "1.0.0",
+        "developer": "PUQ Software",
+        "license": {
+          "spdx": "GPL-3.0-or-later",
+          "proprietary": false
+        },
+        "category": "Developer Tools",
+        "description": "Reference 3-container Docker Compose PUQ App (web + db + worker) demonstrating isolated internal bridge networking, worker secret isolation, and live container topology.",
+        "icon": "assets/icon.svg",
+        "primary_service": "web",
+        "execution_mode": "shared-service",
+        "storage_slots": [
+          {
+            "id": "db",
+            "label": "Database Storage",
+            "description": "Persistent storage slot for the db container.",
+            "container_path": "/puq/slots/db",
+            "tier_hint": "flash",
+            "required": true
+          }
+        ],
+        "windows": [
+          {
+            "id": "main",
+            "title": "Stack Notes",
+            "path": "/",
+            "role": "user",
+            "icon": "assets/app-icon.svg",
+            "main_menu": true,
+            "open_mode": "both",
+            "default_open_mode": "window",
+            "default_width": 900,
+            "default_height": 620
+          },
+          {
+            "id": "admin",
+            "title": "Stack Topology Admin",
+            "path": "/admin/",
+            "role": "admin",
+            "icon": "assets/admin-icon.svg",
+            "main_menu": true,
+            "open_mode": "both",
+            "default_open_mode": "window",
+            "default_width": 900,
+            "default_height": 620
+          }
+        ],
+        "permissions": [],
+        "docker_access": "none",
+        "locales": [
+          "en"
+        ]
+      },
+      "compose": {
+        "networks": {
+          "backend": {
+            "driver": "bridge",
+            "internal": true
+          },
+          "frontend": {
+            "driver": "bridge"
+          }
+        },
+        "services": {
+          "db": {
+            "image": "puqcloud/puq-nas-app-example-notes-stack:1.0.0",
+            "command": [
+              "-mode=stack-db"
+            ],
+            "networks": [
+              "backend"
+            ],
+            "restart": "unless-stopped",
+            "labels": {
+              "io.puqnas.app.id": "puq-nas-app-example-notes-stack",
+              "io.puqnas.app.role": "auxiliary"
+            }
+          },
+          "worker": {
+            "image": "puqcloud/puq-nas-app-example-notes-stack:1.0.0",
+            "command": [
+              "-mode=stack-worker"
+            ],
+            "depends_on": [
+              "db"
+            ],
+            "networks": [
+              "backend"
+            ],
+            "restart": "unless-stopped",
+            "labels": {
+              "io.puqnas.app.id": "puq-nas-app-example-notes-stack",
+              "io.puqnas.app.role": "auxiliary"
+            }
+          },
+          "web": {
+            "image": "puqcloud/puq-nas-app-example-notes-stack:1.0.0",
+            "command": [
+              "-mode=stack-web"
+            ],
+            "depends_on": [
+              "db"
+            ],
+            "networks": [
+              "frontend",
+              "backend"
+            ],
+            "restart": "unless-stopped",
+            "labels": {
+              "io.puqnas.app.id": "puq-nas-app-example-notes-stack",
+              "io.puqnas.app.role": "primary"
+            },
+            "healthcheck": {
+              "test": [
+                "CMD",
+                "/puq-app",
+                "-healthcheck"
+              ],
+              "interval": "15s",
+              "timeout": "5s",
+              "retries": 3
+            }
+          }
+        }
+      },
+      "locales": {
+        "en": {
+          "app.name": "PUQ Stack Notes"
+        }
+      }
+    }
+  ]
 }

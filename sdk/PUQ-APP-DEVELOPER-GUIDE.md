@@ -269,3 +269,22 @@ Online **PUQ-NAS App Center** repositories use a self-contained `index.json` (va
 - Official stable catalog (`main` branch): `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/index.json`
 - Dev / example catalog (`dev` branch): `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/dev/index.json`
 - Each app entry embeds `manifest` (`puq-app.json`), `compose` (`compose.json`), `locales`, and relative `icons` paths (`apps/<app_id>/assets/...`). `.puqapp` archives are used for offline `Manual Install`.
+
+---
+
+## 12. Background Tasks (`ZoneApps`), Schedules & Instant Close UI (`host.sock`)
+
+Apps can report long-running background operations into the unified PUQ-NAS Job Queue (`zone=apps`) and register app-owned schedules over `/run/puq/host.sock` using the app's `Bearer` token:
+
+### App Background Tasks (`/internal/app-api/v1/tasks`)
+- `GET /internal/app-api/v1/tasks` — list tasks owned by the calling app.
+- `POST /internal/app-api/v1/tasks` — create or upsert a task (`id`, `title`, `action`, `target`, `status`: `queued|running|completed|failed|cancelled`, `progress`: `0..100`, `message`). Mirrored automatically to `internal/jobs.Queue` under `ZoneApps`.
+- `PATCH /internal/app-api/v1/tasks/{id}` — update progress, status, or error message for an app-owned task.
+
+### App Schedules (`/internal/app-api/v1/schedules`)
+- `GET /internal/app-api/v1/schedules` — list schedules registered by the calling app.
+- `PUT /internal/app-api/v1/schedules/{name}` — create or update an app-owned schedule (`cron`, `action`, `enabled`, `payload`).
+- `DELETE /internal/app-api/v1/schedules/{name}` — remove a registered schedule (all app schedules are also cleaned up automatically on uninstall).
+
+### UI Standard (`Instant Close`)
+- Modal dialogs for async actions must close immediately after validating input and dispatching the request, reporting progress via `ZoneApps` tasks and non-blocking toasts instead of full-window spinner overlays.
