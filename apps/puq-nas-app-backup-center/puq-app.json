@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "puq-nas-app-backup-center",
   "name": "Backup Center",
-  "version": "1.0.0",
-  "min_puqnas_version": "0.16.1019",
+  "version": "1.0.1",
+  "min_puqnas_version": "0.16.1020",
   "developer": "PUQ Software",
   "license": {
     "spdx": "GPL-3.0-or-later",
