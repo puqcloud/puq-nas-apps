@@ -50,12 +50,14 @@ puq-nas-app-<short-name>/
 6. If `integrations.scheduled_tasks` is non-empty: `POST /_puq/v1/tasks/{task_id}/run` -> runs task
 
 ### Calling Host APIs (`/run/puq/host.sock`)
-Read the bearer token from `PUQ_APP_TOKEN_FILE` (default `/run/puq/app.token`) and send HTTP requests over `/run/puq/host.sock` with header `Authorization: Bearer <token>`:
-- `POST /internal/app-api/v1/notifications` (requires permission `notifications.send`)
-- `POST /internal/app-api/v1/tray/invalidate` (requires `desktop.tray`)
-- `GET /internal/app-api/v1/users/current?uid=<uid>` (requires `users.read`)
-- `GET /internal/app-api/v1/users/{uid}/mounts` (requires `shares.read`)
-- `GET /internal/app-api/v1/storage/status` (requires `nas.storage.read`)
+Read the bearer token from `PUQ_APP_TOKEN_FILE` (default `/run/puq/app.token`) and send HTTP requests over `/run/puq/host.sock` with header `Authorization: Bearer <token>` on **every** call (omitting it returns `401`). Also read `PUQ_SLOT_HOST_<SLOT_UPPER>` when host-side slot paths are needed:
+- `POST /internal/app-api/v1/notifications` (`notifications.send`)
+- `POST /internal/app-api/v1/tray/invalidate` (`desktop.tray`)
+- `GET /internal/app-api/v1/users/current?uid=<uid>` (`users.read`)
+- `GET /internal/app-api/v1/users/{uid}/mounts` (`shares.read`)
+- `GET /internal/app-api/v1/storage/status` (`nas.storage.read`)
+- `GET/POST/PATCH /internal/app-api/v1/tasks` & `GET/PUT/DELETE /internal/app-api/v1/schedules/{name}` (`scheduler.manage`)
+- `/internal/app-api/v1/backup-provider/*` (`backup.provider`)
 
 ---
 
@@ -69,7 +71,10 @@ Read the bearer token from `PUQ_APP_TOKEN_FILE` (default `/run/puq/app.token`) a
   - `X-PUQ-Window-Role` (`admin` or `user` — **use this with fallback to `X-PUQ-Role == "admin"`** to guard `/admin/` routes)
   - `X-PUQ-Language` (e.g. `en`)
   - `X-PUQ-Theme` (`light` or `dark`)
-- Support both `light` and `dark` themes dynamically based on `X-PUQ-Theme`.
+- Support both `light` and `dark` themes dynamically via `useThemeSync` (`window.parent.document.documentElement.dataset.theme` + `puqnas_theme` in `localStorage`) and `--puq-*` CSS variables.
+- **Canonical Reference Implementation:** Follow `apps/puq-nas-app-backup-center` (`v1.0.3`): Vue 3 + TypeScript + Tailwind v4 + `lucide-vue-next` + Go + SQLite WAL + AES-256-GCM secret vault.
+- Emit notifications via `window.parent.postMessage({ type: 'puq:toast', title, message, kind }, window.location.origin)` (with standalone floating overlay fallback) instead of layout-jumping inline banners.
+- Apply `.puq-input-search { padding-left: 2rem !important; }` on icon search inputs, `animate-spin` on Refresh icons, `Loader2` spinners + `:disabled` on async action buttons, full `PUT` editing for all user-added entities, and `assets/*` prefix normalization for multi-window SPAs.
 
 ---
 
@@ -114,7 +119,14 @@ If your app needs direct TCP/UDP ports (e.g. streaming, game server):
 
 ---
 
-## 8. Catalog Distribution (`index.json` & `.puqapp`)
+## 8. Catalog Distribution, Build & Verification Checklist
 
 - **Online App Center:** Apps are distributed via a self-contained `index.json` (`sdk/schema/index.schema.json`) in `puq-nas-apps` (`main` branch for stable, `dev` branch for development/examples). All icon paths are relative (`apps/<app_id>/assets/*.svg`), and `manifest`, `compose`, and `locales` are embedded directly in `index.json`.
-- **Offline `Manual Install`:** Package `package/` as `<app_id>-<version>.puqapp` (`tar -czf <app_id>-<version>.puqapp -C package .`).
+- **Offline `Manual Install`:** Package `package/` as `<app_id>-<version>.puqapp` via `puq-nas-apps-ops/scripts/pack-puqapp.sh`.
+- **Required Pre-Release Verification:**
+  1. Run Cyrillic & Clean-Room grep checks (`0` matches).
+  2. Run `cd web && npm test -- --run && npm run build` and sync `dist/*` into `src/static/`.
+  3. Run `cd src && go test -race -count=1 ./...`.
+  4. Run `./scripts/validate-app.sh`, `./scripts/pack-puqapp.sh`, and `./scripts/sync-to-catalog.sh <app_dir> --dev` in `puq-nas-apps-ops`.
+  5. Build & push `linux/amd64` Docker image (`docker build --network=host` when building over remote SSH to avoid bridge NAT stalls).
+  6. Verify live on `VM 4000` (API E2E + Playwright visual screenshot audit) and pre-pull/stage on `ZBOOK` without rebooting.
