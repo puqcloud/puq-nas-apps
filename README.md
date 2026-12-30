@@ -30,6 +30,14 @@ This repository is structured for zero-ambiguity ingestion by AI coding agents:
 
 ---
 
+## Official Applications
+
+| Application | Version | Execution Mode | Key Features | Source |
+| :--- | :--- | :--- | :--- | :--- |
+| **PUQ Backup Center** | `1.0.10` | `shared-service` | Pull-based Btrfs incremental backups (`delta_v2`, SSH/`rsync`, `SFTP`, `SMB`, `NFS`, `S3`), KVM VMs & Compose projects, Restore Portal | `puq-nas-app-backup-center` |
+
+---
+
 ## Reference Example Applications (`dev` branch)
 
 | Application | Execution Mode | Key Features | Source |
