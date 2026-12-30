@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
   "repository": {
-    "id": "puq-dev",
-    "name": "PUQ Software Dev",
-    "description": "Development and reference example applications for PUQ-NAS App Center.",
+    "id": "puq-official",
+    "name": "PUQ Software Official",
+    "description": "Official stable applications for PUQ-NAS App Center.",
     "maintainer": "PUQ Software",
-    "channel": "dev"
+    "channel": "stable"
   },
-  "updated_at": "2026-12-30T08:56:14Z",
+  "updated_at": "2026-12-30T10:33:52Z",
   "apps": [
     {
       "id": "puq-nas-app-backup-center",
-      "updated_at": "2026-12-30T08:56:14Z",
+      "updated_at": "2026-12-30T10:33:52Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-backup-center",
       "icons": {
         "package": "apps/puq-nas-app-backup-center/assets/icon.svg",
@@ -27,7 +27,7 @@
         "schema_version": "1.0",
         "id": "puq-nas-app-backup-center",
         "name": "Backup Center",
-        "version": "1.0.8",
+        "version": "1.0.9",
         "min_puqnas_version": "0.16.1024",
         "developer": "PUQ Software",
         "license": {
@@ -156,13 +156,12 @@
         ],
         "locales": [
           "en"
-        ],
-        "beta": true
+        ]
       },
       "compose": {
         "services": {
           "app": {
-            "image": "puqcloud/puq-nas-app-backup-center:dev",
+            "image": "puqcloud/puq-nas-app-backup-center:1.0.9",
             "restart": "unless-stopped",
             "labels": {
               "io.puqnas.app.id": "puq-nas-app-backup-center",
@@ -206,7 +205,7 @@
     },
     {
       "id": "puq-nas-app-example-notes-stack",
-      "updated_at": "2026-12-30T08:56:14Z",
+      "updated_at": "2026-12-30T10:33:52Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
       "icons": {
         "package": "apps/puq-nas-app-example-notes-stack/assets/icon.svg",
