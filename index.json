@@ -7,11 +7,206 @@
     "maintainer": "PUQ Software",
     "channel": "dev"
   },
-  "updated_at": "2026-12-22T00:19:30Z",
+  "updated_at": "2026-12-30T14:29:38Z",
   "apps": [
     {
+      "id": "puq-nas-app-backup-center",
+      "updated_at": "2026-12-30T14:29:38Z",
+      "source_url": "https://github.com/puqcloud/puq-nas-app-backup-center",
+      "icons": {
+        "package": "apps/puq-nas-app-backup-center/assets/icon.svg",
+        "admin": "apps/puq-nas-app-backup-center/assets/admin-icon.svg",
+        "restore": "apps/puq-nas-app-backup-center/assets/restore-icon.svg",
+        "tray:default": "apps/puq-nas-app-backup-center/assets/tray-idle.svg",
+        "tray:idle": "apps/puq-nas-app-backup-center/assets/tray-idle.svg",
+        "tray:running": "apps/puq-nas-app-backup-center/assets/tray-running.svg",
+        "tray:warning": "apps/puq-nas-app-backup-center/assets/tray-warning.svg",
+        "tray:error": "apps/puq-nas-app-backup-center/assets/tray-error.svg"
+      },
+      "manifest": {
+        "schema_version": "1.0",
+        "id": "puq-nas-app-backup-center",
+        "name": "Backup Center",
+        "version": "1.1.0-dev",
+        "beta": true,
+        "min_puqnas_version": "0.16.1024",
+        "developer": "PUQ Software",
+        "license": {
+          "spdx": "GPL-3.0-or-later",
+          "proprietary": false
+        },
+        "category": "Backup",
+        "description": "Pull-based, multi-version Btrfs incremental backup, anomaly-locked retention, and granular recovery platform for PUQ-NAS shares, VMs, containers, apps, file servers, and remote PUQ-NAS nodes.",
+        "icon": "assets/icon.svg",
+        "primary_service": "app",
+        "execution_mode": "shared-service",
+        "storage_slots": [
+          {
+            "id": "backup_storage",
+            "label": "Backup Storage",
+            "description": "Primary Btrfs subvolume slot for versioned read-only backup snapshots.",
+            "container_path": "/puq/slots/backup_storage",
+            "tier_hint": "any",
+            "required": true
+          },
+          {
+            "id": "metadata",
+            "label": "Backup Metadata & Vault",
+            "description": "SQLite WAL database, encrypted credential vault, and snapshot index.",
+            "container_path": "/puq/slots/metadata",
+            "tier_hint": "flash",
+            "required": true
+          }
+        ],
+        "folder_access": {
+          "mount_user_home": false,
+          "mount_user_permitted_shares": false,
+          "shared_folders": [
+            {
+              "id": "source_shares",
+              "label": "Local Source Shares",
+              "description": "Optional read-only mount of local shares for direct backup.",
+              "container_path": "/puq/shares/source_shares",
+              "mode": "ro",
+              "required": false
+            },
+            {
+              "id": "restore_target",
+              "label": "Local Restore Target",
+              "description": "Optional read-write mount for restoring files directly into local shares.",
+              "container_path": "/puq/shares/restore_target",
+              "mode": "rw",
+              "required": false
+            }
+          ]
+        },
+        "windows": [
+          {
+            "id": "admin",
+            "title": "Backup Center",
+            "path": "/",
+            "role": "user",
+            "icon": "assets/admin-icon.svg",
+            "main_menu": true,
+            "open_mode": "both",
+            "default_open_mode": "window",
+            "default_width": 1180,
+            "default_height": 760
+          },
+          {
+            "id": "restore",
+            "title": "Backup Restore Portal",
+            "path": "/restore/",
+            "role": "user",
+            "icon": "assets/restore-icon.svg",
+            "main_menu": true,
+            "open_mode": "both",
+            "default_open_mode": "window",
+            "default_width": 1120,
+            "default_height": 720
+          }
+        ],
+        "permissions": [
+          "desktop.tray",
+          "notifications.send",
+          "scheduler.manage",
+          "users.read",
+          "nas.storage.read",
+          "backup.provider"
+        ],
+        "docker_access": "readonly",
+        "integrations": {
+          "tray": true,
+          "widget": false,
+          "notifications": true,
+          "scheduled_tasks": [
+            {
+              "id": "retention_maintenance",
+              "name": "Backup Retention & Integrity Maintenance",
+              "description": "Runs GFS retention pruning, orphaned staging cleanup, and Btrfs integrity checks.",
+              "schedule": "30 3 * * *",
+              "overlap_policy": "skip",
+              "enabled_by_default": true
+            }
+          ]
+        },
+        "tray": {
+          "enabled": true,
+          "icon": "assets/tray-idle.svg",
+          "icons": {
+            "idle": "assets/tray-idle.svg",
+            "running": "assets/tray-running.svg",
+            "warning": "assets/tray-warning.svg",
+            "error": "assets/tray-error.svg"
+          },
+          "tooltip": "Backup Center",
+          "status_endpoint": "/api/tray/status",
+          "action_endpoint": "/api/tray/action",
+          "poll_interval_sec": 10,
+          "default_window": "admin"
+        },
+        "config_schema": [
+          {
+            "key": "DEFAULT_MAX_CONCURRENT",
+            "label": "Default Max Concurrent Backups",
+            "description": "Maximum number of parallel backup jobs executed by Backup Center.",
+            "type": "number",
+            "required": false,
+            "default": "2"
+          }
+        ],
+        "locales": [
+          "en"
+        ]
+      },
+      "compose": {
+        "services": {
+          "app": {
+            "image": "puqcloud/puq-nas-app-backup-center:dev",
+            "restart": "unless-stopped",
+            "labels": {
+              "io.puqnas.app.id": "puq-nas-app-backup-center",
+              "io.puqnas.app.role": "primary"
+            },
+            "networks": [
+              "internal",
+              "egress"
+            ],
+            "environment": {
+              "DEFAULT_MAX_CONCURRENT": "${DEFAULT_MAX_CONCURRENT:-2}"
+            },
+            "healthcheck": {
+              "test": [
+                "CMD",
+                "/puq-app",
+                "-healthcheck"
+              ],
+              "interval": "15s",
+              "timeout": "5s",
+              "retries": 3
+            }
+          }
+        },
+        "networks": {
+          "internal": {
+            "internal": true
+          },
+          "egress": {
+            "internal": false
+          }
+        }
+      },
+      "locales": {
+        "en": {
+          "app.name": "Backup Center",
+          "app.restore_portal": "Backup Restore Portal",
+          "app.description": "Pull-based Btrfs incremental backup and granular recovery platform."
+        }
+      }
+    },
+    {
       "id": "puq-nas-app-example-cloud-workspace",
-      "updated_at": "2026-12-22T00:19:30Z",
+      "updated_at": "2026-12-30T14:29:38Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-cloud-workspace",
       "icons": {
         "package": "apps/puq-nas-app-example-cloud-workspace/assets/icon.svg",
@@ -118,7 +313,7 @@
     },
     {
       "id": "puq-nas-app-example-hello",
-      "updated_at": "2026-12-22T00:19:30Z",
+      "updated_at": "2026-12-30T14:29:38Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-hello",
       "icons": {
         "package": "apps/puq-nas-app-example-hello/assets/icon.svg",
@@ -280,7 +475,7 @@
     },
     {
       "id": "puq-nas-app-example-notes-stack",
-      "updated_at": "2026-12-22T00:19:30Z",
+      "updated_at": "2026-12-30T14:29:38Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
       "icons": {
         "package": "apps/puq-nas-app-example-notes-stack/assets/icon.svg",
@@ -407,7 +602,7 @@
     },
     {
       "id": "puq-nas-app-example-port-probe",
-      "updated_at": "2026-12-22T00:19:30Z",
+      "updated_at": "2026-12-30T14:29:38Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-port-probe",
       "icons": {
         "package": "apps/puq-nas-app-example-port-probe/assets/icon.svg",

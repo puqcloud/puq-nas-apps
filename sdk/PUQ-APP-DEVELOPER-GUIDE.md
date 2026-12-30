@@ -146,6 +146,7 @@ Environment variables injected into `primary_service`:
 - `PUQ_APP_ID`, `PUQ_APP_VERSION`, `PUQ_INSTANCE_MODE`, `PUQ_BASE_PATH=/app/<app_id>`
 - `PUQ_APP_SOCKET=/run/puq/app.sock`, `PUQ_HOST_SOCKET=/run/puq/host.sock`
 - `PUQ_APP_TOKEN_FILE=/run/puq/app.token`, `PUQ_CONTEXT_FILE=/run/puq/context.json`
+- `PUQ_SLOT_HOST_<SLOT_UPPER>` (e.g. `PUQ_SLOT_HOST_BACKUP_STORAGE=/mnt/volumes/<vol>/@puq-apps/<id>/slots/backup_storage`): host-side path of each storage slot, useful when calling host-side `host.sock` APIs such as Btrfs snapshot operations
 - For `per-user-instance`: `PUQ_USER_UID`, `PUQ_USERNAME`
 
 ### 6.2. Example `/run/puq/context.json`
@@ -217,6 +218,10 @@ Environment variables injected into `primary_service`:
 | `POST /api/tray/action` | If `tray.enabled` | Handles declarative tray menu `action`, `toggle`, and `submenu` clicks (`{"action_id":"...","payload":{...}}`). |
 
 ### 7.2. Host Endpoints (`host.sock` — called by App with `Authorization: Bearer <PUQ_APP_TOKEN>`)
+
+> [!IMPORTANT]
+> **Always attach `Authorization: Bearer <token>`:** Every request over `/run/puq/host.sock` MUST read the token from `PUQ_APP_TOKEN_FILE` (`/run/puq/app.token`) and send `Authorization: Bearer <token>`. Unauthenticated calls are rejected with `401 {"error":"missing bearer token"}`.
+
 | Method & Path | Required Permission | Purpose |
 | :--- | :--- | :--- |
 | `POST /internal/app-api/v1/tray/invalidate` | `desktop.tray` | Ask Web Desktop to refresh tray/widget state for a user or all users. |
@@ -225,6 +230,12 @@ Environment variables injected into `primary_service`:
 | `GET /internal/app-api/v1/users/{uid}/mounts` | `shares.read` | List authorized share paths for `shared-personal` mode. |
 | `GET /internal/app-api/v1/storage/status` | `nas.storage.read` | Inspect pool/volume health & free space. |
 | `POST /internal/app-api/v1/display/switch` | `hardware.display` | Request seat/output metadata or notify display readiness. |
+| `GET /internal/app-api/v1/instances` | `instances.manage` | List per-user app instances & idle state. |
+| `POST /internal/app-api/v1/instances/{username}/{start,stop,restart}` | `instances.manage` | Start, stop, or restart a user instance (`DELETE` removes instance). |
+| `POST /internal/app-api/v1/instances-restart-all`, `PUT /internal/app-api/v1/instance-policy` | `instances.manage` | Restart all instances or update idle sleep policy. |
+| `GET/POST /internal/app-api/v1/tasks`, `PATCH .../tasks/{id}`, `POST .../tasks/{id}/{log,cancel}` | `scheduler.manage` | Report & mirror background jobs into the unified PUQ-NAS Task Monitor (`ZoneApps`). |
+| `GET /internal/app-api/v1/schedules`, `PUT/DELETE .../schedules/{name}`, `POST .../schedules/{name}/{run,cancel}` | `scheduler.manage` | Register cron schedules (`overlap_policy`: `skip\|queue\|allow`); triggers invoke `POST /_puq/v1/tasks/{task_id}/run` on `app.sock`. |
+| `GET/POST/DELETE /internal/app-api/v1/backup-provider/*` | `backup.provider` | Universal Backup Provider API v1 (`capabilities`, `targets`, `targets/{id}/tree`, `users`, `remote-backups`, `snapshots/{prepare,export-stream,commit-or-release,abort}`, `restore`, `btrfs/{volumes,stats,run/*,snapshot/*,gc,dedup,verify}`). Remote nodes also expose `POST /api/v1/backup-provider/pair` over pinned HTTPS. |
 
 ---
 
@@ -269,3 +280,58 @@ Online **PUQ-NAS App Center** repositories use a self-contained `index.json` (va
 - Official stable catalog (`main` branch): `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/main/index.json`
 - Dev / example catalog (`dev` branch): `https://raw.githubusercontent.com/puqcloud/puq-nas-apps/dev/index.json`
 - Each app entry embeds `manifest` (`puq-app.json`), `compose` (`compose.json`), `locales`, and relative `icons` paths (`apps/<app_id>/assets/...`). `.puqapp` archives are used for offline `Manual Install`.
+
+---
+
+## 12. Background Tasks (`ZoneApps`), Schedules & Instant Close UI (`host.sock`)
+
+Apps can report long-running background operations into the unified PUQ-NAS Job Queue (`zone=apps`) and register app-owned schedules over `/run/puq/host.sock` using the app's `Bearer` token:
+
+### App Background Tasks (`/internal/app-api/v1/tasks`)
+- `GET /internal/app-api/v1/tasks` — list tasks owned by the calling app.
+- `POST /internal/app-api/v1/tasks` — create or upsert a task (`id`, `title`, `action`, `target`, `status`: `queued|running|completed|failed|cancelled`, `progress`: `0..100`, `message`). Mirrored automatically to `internal/jobs.Queue` under `ZoneApps`.
+- `PATCH /internal/app-api/v1/tasks/{id}` — update progress, status, or error message for an app-owned task.
+
+### App Schedules (`/internal/app-api/v1/schedules`)
+- `GET /internal/app-api/v1/schedules` — list schedules registered by the calling app.
+- `PUT /internal/app-api/v1/schedules/{name}` — create or update an app-owned schedule (`cron`, `action`, `enabled`, `payload`).
+- `DELETE /internal/app-api/v1/schedules/{name}` — remove a registered schedule (all app schedules are also cleaned up automatically on uninstall).
+
+### UI Standard (`Instant Close`)
+- Modal dialogs for async actions must close immediately after validating input and dispatching the request, reporting progress via `ZoneApps` tasks and non-blocking toasts instead of full-window spinner overlays.
+
+---
+
+## 13. Native PUQ-NAS Frontend Stack, Desktop `postMessage` Bridge & Multi-Window SPA
+
+Follow these patterns (established in the reference app `puq-nas-app-backup-center`) so every official `PUQ App` looks and behaves like a native system application:
+
+### 13.1. UI Stack & Live Light/Dark Theme Sync (`useThemeSync`)
+- Use **Vue 3 + TypeScript + Vite + Tailwind CSS v4 + `lucide-vue-next`**.
+- Sync theme dynamically from the Web Desktop parent iframe (`window.parent.document.documentElement.dataset.theme` via `MutationObserver`) with fallback to `localStorage.getItem('puqnas_theme')` + `storage` listener, setting `document.documentElement.dataset.theme = 'light' | 'dark'`.
+- Use the canonical `--puq-*` CSS token palette (`--puq-bg-window`, `--puq-bg-sidebar`, `--puq-bg-card`, `--puq-bg-panel`, `--puq-bg-input`, `--puq-bg-muted`, `--puq-bg-selected`, `--puq-border`, `--puq-border-strong`, `--puq-text`, `--puq-text-muted`, `--puq-accent`).
+
+### 13.2. Web Desktop `postMessage` Bridge (`puq:toast` & `puq:open-window`)
+- Never render layout-shifting inline alert banners inside app pages for transient feedback. Instead, send system toast popups to `DesktopToastHost`:
+  ```ts
+  window.parent.postMessage(
+    { type: 'puq:toast', title: 'App Name', message: 'Saved.', kind: 'success', durationMs: 3600 },
+    window.location.origin,
+  )
+  ```
+  Supported `kind` values: `'success' | 'error' | 'warning' | 'info'`. Include a local floating overlay fallback when `window.parent === window` (standalone browser tab).
+- To open another app or window from inside an iframe, post:
+  ```ts
+  window.parent.postMessage({ type: 'puq:open-window', appId, windowId, path }, window.location.origin)
+  ```
+
+### 13.3. Mandatory UX Polish & CRUD Completeness
+- **Search inputs with leading icons:** Always apply `.puq-input-search { padding-left: 2rem !important; }` so placeholder text never overlaps the `<Search />` icon.
+- **Spinning Refresh & Button Loaders:** All Refresh buttons must spin `<RefreshCw :class="{ 'animate-spin': refreshing }" />`; all async Save / Test / Delete / Action buttons must disable while in flight and show `<Loader2 class="animate-spin" />`.
+- **Context-Specific Wizards & Full Edit (`PUT`):** Tailor creation wizards to the current section/device context with `#0077e6` wizard headers, and support editing (`PUT`) every user-created entity (devices, servers, destinations, tasks, templates).
+- **Built-In `This PUQ-NAS` / `localhost` Guard:** Seed built-in local host entries automatically and protect them from deletion/modification (`403 Forbidden`); reject manual pairing of `localhost` / `127.0.0.1` / `::1` (`400 Bad Request`).
+
+### 13.4. Multi-Window SPA Static Routing in Go
+When a single embedded SPA serves both `/` and sub-window paths (e.g. `/restore/` or `/admin/`):
+- Normalize any request containing `assets/` by stripping the prefix up to `assets/` so `./assets/*.js` resolves from both `/` and `/restore/`.
+- Return `404` (never `index.html`) for missing static asset extensions (`.js`, `.css`, `.map`, `.svg`, `.png`, `.woff2`), and serve `index.html` with `Cache-Control: no-cache` for SPA routes.
