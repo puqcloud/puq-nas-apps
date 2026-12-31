@@ -17,3 +17,4 @@
 - `primary_service` MUST listen on Unix Domain Socket `/run/puq/app.sock` and implement `/_puq/v1/health`, `/_puq/v1/activity`, `/_puq/v1/state`, and `/_puq/v1/events`.
 - Use `X-PUQ-*` headers for auth/theme/language, relative asset paths (`./...`), and `storage_slots` / `folder_access` instead of hardcoded host paths or ports.
 - Strictly English-only UI/code strings and Clean-Room (zero third-party proprietary NAS brand names).
+- Emit version-stamped frontend bundles (assets/[name]-v<version>-<stamp>-[hash].*) and serve HTML entrypoints with Cache-Control: no-store, no-cache, must-revalidate, max-age=0 so updates never require Shift+Reload.

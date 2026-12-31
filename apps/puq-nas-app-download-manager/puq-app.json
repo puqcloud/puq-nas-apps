@@ -2,8 +2,9 @@
   "schema_version": "1.0",
   "id": "puq-nas-app-download-manager",
   "name": "Download Manager",
-  "version": "1.0.0",
-  "min_puqnas_version": "0.16.1018",
+  "version": "1.1.0-dev",
+  "beta": true,
+  "min_puqnas_version": "0.17.0",
   "developer": "PUQ Software",
   "license": {
     "spdx": "GPL-3.0-or-later",
@@ -155,6 +156,5 @@
     },
     "poll_interval_sec": 10,
     "default_window": "main"
-  },
-  "beta": true
+  }
 }

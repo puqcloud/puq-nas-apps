@@ -75,6 +75,7 @@ Read the bearer token from `PUQ_APP_TOKEN_FILE` (default `/run/puq/app.token`) a
 - **Canonical Reference Implementation:** Follow `apps/puq-nas-app-backup-center` (`v1.0.3`): Vue 3 + TypeScript + Tailwind v4 + `lucide-vue-next` + Go + SQLite WAL + AES-256-GCM secret vault.
 - Emit notifications via `window.parent.postMessage({ type: 'puq:toast', title, message, kind }, window.location.origin)` (with standalone floating overlay fallback) instead of layout-jumping inline banners.
 - Apply `.puq-input-search { padding-left: 2rem !important; }` on icon search inputs, `animate-spin` on Refresh icons, `Loader2` spinners + `:disabled` on async action buttons, full `PUT` editing for all user-added entities, and `assets/*` prefix normalization for multi-window SPAs.
+- **Mandatory Frontend Cache-Busting & Versioned Asset Filenames:** Configure `vite.config.ts` so every `npm run build` emits version-and-build-stamped asset filenames (`assets/[name]-v${appVersion}-${buildStamp}-[hash].js`, `.css`, `.[ext]`) and injects `<meta name="puqnas-ui-version" content="${appVersion}" />` + `<meta name="puqnas-build-id" content="${appVersion}-${buildStamp}" />` into `index.html`. Serve `index.html` / SPA HTML fallbacks and dynamic `/api/v1/locales/*` with `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`, `Pragma: no-cache`, `Expires: 0`, and serve versioned `assets/*` bundles with `Cache-Control: public, max-age=31536000, immutable` so browsers always load updated scripts without `Shift+Reload`.
 
 ---
 
@@ -82,6 +83,7 @@ Read the bearer token from `PUQ_APP_TOKEN_FILE` (default `/run/puq/app.token`) a
 
 ### `Dockerfile`
 - Build for `linux/amd64`.
+- Multi-stage frontend `web-builder` stages MUST declare `ARG APP_VERSION` and `ENV VITE_APP_VERSION=${APP_VERSION}` before `RUN npm run build`, and local `src/static/` syncs must wipe old `src/static/assets` first so stale chunks never accumulate.
 - Include required labels:
 ```dockerfile
 LABEL io.puqnas.app.id="puq-nas-app-<name>" \
