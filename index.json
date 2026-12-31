@@ -7,11 +7,11 @@
     "maintainer": "PUQ Software",
     "channel": "stable"
   },
-  "updated_at": "2026-12-30T14:28:26Z",
+  "updated_at": "2026-12-31T03:23:32Z",
   "apps": [
     {
       "id": "puq-nas-app-backup-center",
-      "updated_at": "2026-12-30T14:28:26Z",
+      "updated_at": "2026-12-31T03:23:32Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-backup-center",
       "icons": {
         "package": "apps/puq-nas-app-backup-center/assets/icon.svg",
@@ -27,7 +27,7 @@
         "schema_version": "1.0",
         "id": "puq-nas-app-backup-center",
         "name": "Backup Center",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "min_puqnas_version": "0.16.1024",
         "developer": "PUQ Software",
         "license": {
@@ -154,6 +154,14 @@
             "default": "2"
           }
         ],
+        "release_notes": [
+          "Real-time inline operation progress across backup jobs, deletes, restores, storage verification, deduplication, and orphan purge",
+          "Persistent snapshot metadata (.puq-backup-meta) with one-click orphan backup job recovery and async purge",
+          "PUQ-NAS user home directory (homes) backup, browsing, and in-place restore support",
+          "Granular multi-select file, folder, VM, and Container Manager project restore defaulting to the original source location",
+          "Direct raw single-file download, on-the-fly ZIP archive streaming for folders, and human-readable VM catalog sidebar",
+          "Incremental VM and Container delta stability fixes, S3 prefix tree & SigV4 fixes, native Go SFTP restore, and disk-backed SMB staging"
+        ],
         "locales": [
           "en"
         ]
@@ -161,7 +169,7 @@
       "compose": {
         "services": {
           "app": {
-            "image": "puqcloud/puq-nas-app-backup-center:1.0.0",
+            "image": "puqcloud/puq-nas-app-backup-center:1.1.0",
             "restart": "unless-stopped",
             "labels": {
               "io.puqnas.app.id": "puq-nas-app-backup-center",
