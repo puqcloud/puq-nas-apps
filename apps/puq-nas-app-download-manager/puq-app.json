@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "id": "puq-nas-app-download-manager",
+  "name": "Download Manager",
+  "version": "1.0.0",
+  "min_puqnas_version": "0.16.1018",
+  "developer": "PUQ Software",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "proprietary": false
+  },
+  "category": "Utilities",
+  "description": "Multi-protocol download manager for BitTorrent, magnet links, and HTTP/HTTPS/FTP/SFTP transfers with 7x24 speed schedules, user quotas, watched folders, auto-extraction, and search plugins.",
+  "icon": "assets/icon.svg",
+  "primary_service": "app",
+  "execution_mode": "shared-service",
+  "storage_slots": [
+    {
+      "id": "state",
+      "label": "Application State & Database",
+      "description": "SQLite WAL database, encrypted credential vault, and search plugin manifests (SSD recommended).",
+      "container_path": "/puq/slots/state",
+      "tier_hint": "flash",
+      "required": true
+    },
+    {
+      "id": "staging",
+      "label": "Download Staging & Storage",
+      "description": "Temporary active downloads, default user download folders, and watched folders.",
+      "container_path": "/puq/slots/staging",
+      "tier_hint": "any",
+      "required": true
+    }
+  ],
+  "folder_access": {
+    "mount_user_home": false,
+    "mount_user_permitted_shares": false,
+    "shared_folders": [
+      {
+        "id": "downloads",
+        "label": "Downloads Share",
+        "description": "Optional read-write NAS shared folder for completed downloads.",
+        "container_path": "/puq/shares/downloads",
+        "mode": "rw",
+        "required": false
+      },
+      {
+        "id": "watch",
+        "label": "Watched Torrents Share",
+        "description": "Optional read-write NAS shared folder monitored for incoming .torrent files.",
+        "container_path": "/puq/shares/watch",
+        "mode": "rw",
+        "required": false
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "main",
+      "title": "Download Manager",
+      "path": "/",
+      "role": "user",
+      "icon": "assets/app-icon.svg",
+      "main_menu": true,
+      "open_mode": "both",
+      "default_open_mode": "window",
+      "default_width": 1180,
+      "default_height": 740
+    }
+  ],
+  "ports": [
+    {
+      "id": "bt_tcp",
+      "protocol": "tcp",
+      "container_port": 16881,
+      "default_host_port": 16881,
+      "configurable": true,
+      "description": "BitTorrent incoming peer TCP port"
+    },
+    {
+      "id": "bt_dht_udp",
+      "protocol": "udp",
+      "container_port": 6881,
+      "default_host_port": 6881,
+      "configurable": true,
+      "description": "BitTorrent DHT UDP port"
+    }
+  ],
+  "permissions": [
+    "notifications.send",
+    "desktop.tray",
+    "scheduler.manage",
+    "users.read",
+    "shares.read",
+    "shares.picker",
+    "nas.storage.read"
+  ],
+  "docker_access": "none",
+  "integrations": {
+    "tray": true,
+    "widget": false,
+    "notifications": true,
+    "scheduled_tasks": [
+      {
+        "id": "staging_gc",
+        "name": "Staging Cleanup",
+        "description": "Remove orphaned temporary downloads older than 24 hours",
+        "schedule": "0 4 * * *",
+        "overlap_policy": "skip",
+        "enabled_by_default": true
+      }
+    ]
+  },
+  "config_schema": [
+    {
+      "key": "DEFAULT_MAX_ACTIVE_TASKS",
+      "label": "Default Max Active Tasks",
+      "description": "Default maximum concurrent active tasks per user.",
+      "type": "number",
+      "required": false,
+      "default": "5"
+    },
+    {
+      "key": "DEFAULT_BT_TCP_PORT",
+      "label": "BitTorrent TCP Port",
+      "description": "Default BitTorrent incoming TCP port.",
+      "type": "number",
+      "required": false,
+      "default": "16881"
+    },
+    {
+      "key": "DEFAULT_BT_DHT_PORT",
+      "label": "BitTorrent DHT UDP Port",
+      "description": "Default BitTorrent DHT UDP port.",
+      "type": "number",
+      "required": false,
+      "default": "6881"
+    },
+    {
+      "key": "ENABLE_UPNP",
+      "label": "Enable UPnP / NAT-PMP",
+      "description": "Enable UPnP and NAT-PMP port mapping.",
+      "type": "boolean",
+      "required": false,
+      "default": "false"
+    },
+    {
+      "key": "MIN_FREE_SPACE_GIB",
+      "label": "Minimum Free Space (GiB)",
+      "description": "Minimum required free disk space in GiB for preflight checks.",
+      "type": "number",
+      "required": false,
+      "default": "2"
+    }
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "pl"
+  ],
+  "tray": {
+    "enabled": true,
+    "icon": "assets/tray-idle.svg",
+    "icons": {
+      "idle": "assets/tray-idle.svg",
+      "downloading": "assets/tray-downloading.svg",
+      "seeding": "assets/tray-seeding.svg",
+      "paused": "assets/tray-paused.svg",
+      "error": "assets/tray-error.svg"
+    },
+    "tooltip": "Download Manager",
+    "status_endpoint": "/api/v1/tray/status",
+    "action_endpoint": "/api/v1/tray/action",
+    "popover_url": "/tray/",
+    "popover_size": {
+      "width": 320,
+      "height": 280
+    },
+    "poll_interval_sec": 10,
+    "default_window": "main"
+  },
+  "beta": true
+}
