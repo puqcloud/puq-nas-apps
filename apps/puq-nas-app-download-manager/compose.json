@@ -1,0 +1,42 @@
+{
+  "services": {
+    "app": {
+      "image": "puqcloud/puq-nas-app-download-manager:1.0.0",
+      "restart": "unless-stopped",
+      "labels": {
+        "io.puqnas.app.id": "puq-nas-app-download-manager",
+        "io.puqnas.app.role": "primary"
+      },
+      "networks": [
+        "internal",
+        "egress"
+      ],
+      "environment": {
+        "DEFAULT_MAX_ACTIVE_TASKS": "${DEFAULT_MAX_ACTIVE_TASKS:-5}",
+        "DEFAULT_BT_TCP_PORT": "${DEFAULT_BT_TCP_PORT:-16881}",
+        "DEFAULT_BT_DHT_PORT": "${DEFAULT_BT_DHT_PORT:-6881}",
+        "ENABLE_UPNP": "${ENABLE_UPNP:-false}",
+        "MIN_FREE_SPACE_GIB": "${MIN_FREE_SPACE_GIB:-2}"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/puq-app",
+          "-healthcheck"
+        ],
+        "interval": "15s",
+        "timeout": "5s",
+        "retries": 3,
+        "start_period": "10s"
+      }
+    }
+  },
+  "networks": {
+    "internal": {
+      "internal": true
+    },
+    "egress": {
+      "internal": false
+    }
+  }
+}

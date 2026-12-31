@@ -10,5 +10,6 @@ Every item must pass before packaging `<app_id>-<version>.puqapp`:
 - [ ] **UDS Endpoints:** `primary_service` listens on `/run/puq/app.sock` and implements `/_puq/v1/health`, `/_puq/v1/activity`, `/_puq/v1/state`, and `/_puq/v1/events`.
 - [ ] **Graceful Shutdown:** Handles `SIGTERM` cleanly within 10 seconds.
 - [ ] **Relative UI Paths:** All frontend asset/API requests use `./...`, never `/...`.
+- [ ] **Frontend Cache-Busting:** Vite emits version-stamped assets (`assets/[name]-v<version>-<stamp>-[hash].*`) and `index.html` is served with `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`.
 - [ ] **Icons Safe:** `assets/icon.svg` (and any `windows[].icon`) exist, are `<= 256 KiB`, and contain no `<script>`, `javascript:`, `<foreignObject>`, or `on*=` attributes.
 - [ ] **English & Clean-Room:** All code, manifests, and UI strings are strictly English-only with zero third-party proprietary NAS brand names.

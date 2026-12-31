@@ -35,6 +35,7 @@ This repository is structured for zero-ambiguity ingestion by AI coding agents:
 | Application | Version | Execution Mode | Key Features | Source |
 | :--- | :--- | :--- | :--- | :--- |
 | **PUQ Backup Center** | `1.1.0` | `shared-service` | Pull-based Btrfs incremental backups (`delta_v2`, SSH/`rsync`, `SFTP`, `SMB`, `NFS`, `S3`), user `homes`, KVM VMs & Compose projects, granular multi-select Restore Portal, orphan recovery | `puq-nas-app-backup-center` |
+| **PUQ Download Manager** | `1.0.0` | `shared-service` | Multi-protocol BitTorrent (`.torrent` & `magnet:`) and HTTP/HTTPS/FTP/SFTP transfers, 7x24 speed schedules, per-user `home/Download` & share routing, auto-extraction, search plugins, desktop tray popover | `puq-nas-app-download-manager` |
 
 ---
 

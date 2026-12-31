@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "id": "puq-nas-app-download-manager",
+  "name": "Download Manager",
+  "version": "1.0.0",
+  "min_puqnas_version": "0.17.0",
+  "developer": "PUQ Software",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "proprietary": false
+  },
+  "category": "Utilities",
+  "description": "Multi-protocol download manager for BitTorrent, magnet links, and HTTP/HTTPS/FTP/SFTP transfers with 7x24 speed schedules, watched folders, auto-extraction, and search plugins.",
+  "icon": "assets/icon.svg",
+  "primary_service": "app",
+  "execution_mode": "shared-service",
+  "storage_slots": [
+    {
+      "id": "state",
+      "label": "Application State & Database",
+      "description": "SQLite WAL database, encrypted credential vault, and torrent metadata.",
+      "container_path": "/var/lib/puq-download-manager",
+      "tier_hint": "flash",
+      "required": true
+    }
+  ],
+  "folder_access": {
+    "mount_user_home": true,
+    "mount_user_permitted_shares": true
+  },
+  "windows": [
+    {
+      "id": "main",
+      "title": "Download Manager",
+      "path": "/",
+      "role": "user",
+      "icon": "assets/app-icon.svg",
+      "main_menu": true,
+      "open_mode": "both",
+      "default_open_mode": "window",
+      "default_width": 1180,
+      "default_height": 740
+    }
+  ],
+  "ports": [
+    {
+      "id": "bt_tcp",
+      "protocol": "tcp",
+      "container_port": 16881,
+      "default_host_port": 16881,
+      "configurable": true,
+      "description": "BitTorrent incoming peer TCP port"
+    },
+    {
+      "id": "bt_dht_udp",
+      "protocol": "udp",
+      "container_port": 6881,
+      "default_host_port": 6881,
+      "configurable": true,
+      "description": "BitTorrent DHT UDP port"
+    }
+  ],
+  "permissions": [
+    "notifications.send",
+    "desktop.tray",
+    "scheduler.manage",
+    "users.read",
+    "shares.read",
+    "shares.picker",
+    "nas.storage.read"
+  ],
+  "docker_access": "none",
+  "integrations": {
+    "tray": true,
+    "widget": false,
+    "notifications": true,
+    "scheduled_tasks": [
+      {
+        "id": "staging_gc",
+        "name": "Staging Cleanup",
+        "description": "Remove orphaned temporary downloads older than 24 hours",
+        "schedule": "0 4 * * *",
+        "overlap_policy": "skip",
+        "enabled_by_default": true
+      }
+    ]
+  },
+  "config_schema": [
+    {
+      "key": "DEFAULT_MAX_ACTIVE_TASKS",
+      "label": "Default Max Active Tasks",
+      "description": "Default maximum concurrent active tasks per user.",
+      "type": "number",
+      "required": false,
+      "default": "5"
+    },
+    {
+      "key": "DEFAULT_BT_TCP_PORT",
+      "label": "BitTorrent TCP Port",
+      "description": "Default BitTorrent incoming TCP port.",
+      "type": "number",
+      "required": false,
+      "default": "16881"
+    },
+    {
+      "key": "DEFAULT_BT_DHT_PORT",
+      "label": "BitTorrent DHT UDP Port",
+      "description": "Default BitTorrent DHT UDP port.",
+      "type": "number",
+      "required": false,
+      "default": "6881"
+    },
+    {
+      "key": "ENABLE_UPNP",
+      "label": "Enable UPnP / NAT-PMP",
+      "description": "Enable UPnP and NAT-PMP port mapping.",
+      "type": "boolean",
+      "required": false,
+      "default": "false"
+    },
+    {
+      "key": "MIN_FREE_SPACE_GIB",
+      "label": "Minimum Free Space (GiB)",
+      "description": "Minimum required free disk space in GiB for preflight checks.",
+      "type": "number",
+      "required": false,
+      "default": "2"
+    }
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "de",
+    "fr",
+    "pl"
+  ],
+  "release_notes": [
+    "Multi-protocol download engine powered by aria2c for BitTorrent (.torrent and magnet links), HTTP/HTTPS, FTP/SFTP, and batch URL imports",
+    "Instant optimistic task queueing with asynchronous worker startup, multi-select bulk controls, protocol badges, and one-click completed list cleanup",
+    "Per-user default home/Download auto-provisioning, permitted shared-folder picker, hidden /tmp staging with atomic completion move, and strict multi-user RBAC/SSE isolation",
+    "Separate Personal and Administrator settings with 7x24 speed-limit schedules, seeding ratio/time targets, and system notification delivery",
+    "Automatic archive extraction (.zip, .7z, .tar, .tar.gz, .tar.bz2, .tar.xz) with Zip-Slip and Zip-Bomb protection plus BitTorrent search plugin support",
+    "Live desktop system tray popover with 5 dynamic state icons, real-time throughput telemetry, and PUQ-NAS Task Monitor integration"
+  ],
+  "tray": {
+    "enabled": true,
+    "icon": "assets/tray-idle.svg",
+    "icons": {
+      "idle": "assets/tray-idle.svg",
+      "downloading": "assets/tray-downloading.svg",
+      "seeding": "assets/tray-seeding.svg",
+      "paused": "assets/tray-paused.svg",
+      "error": "assets/tray-error.svg"
+    },
+    "tooltip": "Download Manager",
+    "status_endpoint": "/api/v1/tray/status",
+    "action_endpoint": "/api/v1/tray/action",
+    "popover_url": "/tray/",
+    "popover_size": {
+      "width": 340,
+      "height": 300
+    },
+    "poll_interval_sec": 10,
+    "default_window": "main"
+  }
+}
