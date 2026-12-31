@@ -7,11 +7,11 @@
     "maintainer": "PUQ Software",
     "channel": "dev"
   },
-  "updated_at": "2026-12-31T04:47:21Z",
+  "updated_at": "2026-12-31T17:06:36Z",
   "apps": [
     {
       "id": "puq-nas-app-backup-center",
-      "updated_at": "2026-12-31T04:47:21Z",
+      "updated_at": "2026-12-31T17:06:36Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-backup-center",
       "icons": {
         "package": "apps/puq-nas-app-backup-center/assets/icon.svg",
@@ -206,7 +206,7 @@
     },
     {
       "id": "puq-nas-app-download-manager",
-      "updated_at": "2026-12-31T04:47:21Z",
+      "updated_at": "2026-12-31T17:06:36Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-download-manager",
       "icons": {
         "package": "apps/puq-nas-app-download-manager/assets/icon.svg",
@@ -230,7 +230,7 @@
           "proprietary": false
         },
         "category": "Utilities",
-        "description": "Multi-protocol download manager for BitTorrent, magnet links, and HTTP/HTTPS/FTP/SFTP transfers with 7x24 speed schedules, user quotas, watched folders, auto-extraction, and search plugins.",
+        "description": "Multi-protocol download manager for BitTorrent, magnet links, and HTTP/HTTPS/FTP/SFTP transfers with 7x24 speed schedules, watched folders, auto-extraction, and search plugins.",
         "icon": "assets/icon.svg",
         "primary_service": "app",
         "execution_mode": "shared-service",
@@ -238,41 +238,15 @@
           {
             "id": "state",
             "label": "Application State & Database",
-            "description": "SQLite WAL database, encrypted credential vault, and search plugin manifests (SSD recommended).",
-            "container_path": "/puq/slots/state",
+            "description": "SQLite WAL database, encrypted credential vault, and torrent metadata.",
+            "container_path": "/var/lib/puq-download-manager",
             "tier_hint": "flash",
-            "required": true
-          },
-          {
-            "id": "staging",
-            "label": "Download Staging & Storage",
-            "description": "Temporary active downloads, default user download folders, and watched folders.",
-            "container_path": "/puq/slots/staging",
-            "tier_hint": "any",
             "required": true
           }
         ],
         "folder_access": {
-          "mount_user_home": false,
-          "mount_user_permitted_shares": false,
-          "shared_folders": [
-            {
-              "id": "downloads",
-              "label": "Downloads Share",
-              "description": "Optional read-write NAS shared folder for completed downloads.",
-              "container_path": "/puq/shares/downloads",
-              "mode": "rw",
-              "required": false
-            },
-            {
-              "id": "watch",
-              "label": "Watched Torrents Share",
-              "description": "Optional read-write NAS shared folder monitored for incoming .torrent files.",
-              "container_path": "/puq/shares/watch",
-              "mode": "rw",
-              "required": false
-            }
-          ]
+          "mount_user_home": true,
+          "mount_user_permitted_shares": true
         },
         "windows": [
           {
@@ -396,8 +370,8 @@
           "action_endpoint": "/api/v1/tray/action",
           "popover_url": "/tray/",
           "popover_size": {
-            "width": 320,
-            "height": 280
+            "width": 340,
+            "height": 300
           },
           "poll_interval_sec": 10,
           "default_window": "main"
@@ -561,7 +535,18 @@
           "tray.pause_all": "Alle pausieren",
           "tray.resume_all": "Alle fortsetzen",
           "tray.no_active": "Keine aktiven Downloads",
-          "empty.tasks": "No download tasks match the current filter."
+          "empty.tasks": "No download tasks match the current filter.",
+          "col.protocol": "Protokoll",
+          "settings.personal_group": "Persoenliche Einstellungen",
+          "settings.admin_group": "Administration",
+          "settings.my_location": "Download-Ordner",
+          "settings.my_schedule": "Tempo & Zeitplan",
+          "settings.my_seeding": "Seeding",
+          "settings.admin_queue": "Warteschlange & Zeitplan",
+          "settings.admin_protocols": "BT / HTTP / FTP",
+          "settings.admin_users": "Benutzerrechte & Limits",
+          "setup.choose_folder_title": "Standard-Download-Ordner waehlen",
+          "setup.choose_folder_desc": "Der Benutzer-Home-Dienst ist deaktiviert. Waehlen Sie einen freigegebenen Ordner fuer Downloads:"
         },
         "en": {
           "app.name": "Download Manager",
@@ -677,7 +662,18 @@
           "tray.pause_all": "Pause All",
           "tray.resume_all": "Resume All",
           "tray.no_active": "No active downloads",
-          "empty.tasks": "No download tasks match the current filter."
+          "empty.tasks": "No download tasks match the current filter.",
+          "col.protocol": "Protocol",
+          "settings.personal_group": "Personal Settings",
+          "settings.admin_group": "Administration",
+          "settings.my_location": "Download Folder",
+          "settings.my_schedule": "Speed & Schedule",
+          "settings.my_seeding": "Seeding",
+          "settings.admin_queue": "Queue & Global Schedule",
+          "settings.admin_protocols": "BT / HTTP / FTP",
+          "settings.admin_users": "User Permissions & Limits",
+          "setup.choose_folder_title": "Choose Default Download Folder",
+          "setup.choose_folder_desc": "User Home Service is disabled. Select a shared folder where your downloads will be saved:"
         },
         "fr": {
           "app.name": "Gestionnaire de telechargements",
@@ -793,7 +789,18 @@
           "tray.pause_all": "Tout suspendre",
           "tray.resume_all": "Tout reprendre",
           "tray.no_active": "Aucun telechargement actif",
-          "empty.tasks": "No download tasks match the current filter."
+          "empty.tasks": "No download tasks match the current filter.",
+          "col.protocol": "Protocole",
+          "settings.personal_group": "Parametres personnels",
+          "settings.admin_group": "Administration",
+          "settings.my_location": "Dossier de telechargement",
+          "settings.my_schedule": "Vitesse et planification",
+          "settings.my_seeding": "Partage (Seeding)",
+          "settings.admin_queue": "File d'attente et planification",
+          "settings.admin_protocols": "BT / HTTP / FTP",
+          "settings.admin_users": "Permissions et limites",
+          "setup.choose_folder_title": "Choisir le dossier par defaut",
+          "setup.choose_folder_desc": "Le dossier personnel est desactive. Selectionnez un dossier partage pour vos telechargements :"
         },
         "pl": {
           "app.name": "Menedzer pobierania",
@@ -909,7 +916,18 @@
           "tray.pause_all": "Wstrzymaj wszystkie",
           "tray.resume_all": "Wznow wszystkie",
           "tray.no_active": "Brak aktywnych pobieran",
-          "empty.tasks": "No download tasks match the current filter."
+          "empty.tasks": "No download tasks match the current filter.",
+          "col.protocol": "Protokol",
+          "settings.personal_group": "Ustawienia osobiste",
+          "settings.admin_group": "Administracja",
+          "settings.my_location": "Folder pobierania",
+          "settings.my_schedule": "Predkosc i harmonogram",
+          "settings.my_seeding": "Udostepnianie (Seeding)",
+          "settings.admin_queue": "Kolejka i harmonogram",
+          "settings.admin_protocols": "BT / HTTP / FTP",
+          "settings.admin_users": "Uprawnienia i limity",
+          "setup.choose_folder_title": "Wybierz domyslny folder pobierania",
+          "setup.choose_folder_desc": "Usluga katalogu domowego jest wylaczona. Wybierz folder wspoldzielony do zapisu:"
         },
         "ru": {
           "app.name": "\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a",
@@ -1025,7 +1043,18 @@
           "tray.pause_all": "\u041f\u0430\u0443\u0437\u0430 \u0432\u0441\u0435\u0445",
           "tray.resume_all": "\u0412\u043e\u0437\u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0432\u0441\u0435",
           "tray.no_active": "\u041d\u0435\u0442 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a",
-          "empty.tasks": "\u041d\u0435\u0442 \u0437\u0430\u0434\u0430\u0447, \u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u044e\u0449\u0438\u0445 \u0444\u0438\u043b\u044c\u0442\u0440\u0443."
+          "empty.tasks": "\u041d\u0435\u0442 \u0437\u0430\u0434\u0430\u0447, \u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u044e\u0449\u0438\u0445 \u0444\u0438\u043b\u044c\u0442\u0440\u0443.",
+          "col.protocol": "\u041f\u0440\u043e\u0442\u043e\u043a\u043e\u043b",
+          "settings.personal_group": "\u041b\u0438\u0447\u043d\u044b\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438",
+          "settings.admin_group": "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
+          "settings.my_location": "\u041f\u0430\u043f\u043a\u0430 \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a",
+          "settings.my_schedule": "\u0421\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0438 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435",
+          "settings.my_seeding": "\u0420\u0430\u0437\u0434\u0430\u0447\u0430 (Seeding)",
+          "settings.admin_queue": "\u041e\u0447\u0435\u0440\u0435\u0434\u044c \u0438 \u043e\u0431\u0449\u0435\u0435 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435",
+          "settings.admin_protocols": "BT / HTTP / FTP",
+          "settings.admin_users": "\u041f\u0440\u0430\u0432\u0430 \u0438 \u043b\u0438\u043c\u0438\u0442\u044b \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0439",
+          "setup.choose_folder_title": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043f\u0430\u043f\u043a\u0443 \u0434\u043b\u044f \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a",
+          "setup.choose_folder_desc": "\u0421\u043b\u0443\u0436\u0431\u0430 \u0434\u043e\u043c\u0430\u0448\u043d\u0438\u0445 \u043f\u0430\u043f\u043e\u043a \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0430. \u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043e\u0431\u0449\u0443\u044e \u043f\u0430\u043f\u043a\u0443 \u0434\u043b\u044f \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u044f \u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a:"
         },
         "uk": {
           "app.name": "\u041c\u0435\u043d\u0435\u0434\u0436\u0435\u0440 \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u044c",
@@ -1141,13 +1170,24 @@
           "tray.pause_all": "\u041f\u0430\u0443\u0437\u0430 \u0432\u0441\u0456\u0445",
           "tray.resume_all": "\u0412\u0456\u0434\u043d\u043e\u0432\u0438\u0442\u0438 \u0432\u0441\u0456",
           "tray.no_active": "\u041d\u0435\u043c\u0430\u0454 \u0430\u043a\u0442\u0438\u0432\u043d\u0438\u0445 \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u044c",
-          "empty.tasks": "\u041d\u0435\u043c\u0430\u0454 \u0437\u0430\u0432\u0434\u0430\u043d\u044c, \u0449\u043e \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u044e\u0442\u044c \u0444\u0456\u043b\u044c\u0442\u0440\u0443."
+          "empty.tasks": "\u041d\u0435\u043c\u0430\u0454 \u0437\u0430\u0432\u0434\u0430\u043d\u044c, \u0449\u043e \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u044e\u0442\u044c \u0444\u0456\u043b\u044c\u0442\u0440\u0443.",
+          "col.protocol": "\u041f\u0440\u043e\u0442\u043e\u043a\u043e\u043b",
+          "settings.personal_group": "\u041e\u0441\u043e\u0431\u0438\u0441\u0442\u0456 \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f",
+          "settings.admin_group": "\u0410\u0434\u043c\u0456\u043d\u0456\u0441\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f",
+          "settings.my_location": "\u0422\u0435\u043a\u0430 \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u044c",
+          "settings.my_schedule": "\u0428\u0432\u0438\u0434\u043a\u0456\u0441\u0442\u044c \u0456 \u0440\u043e\u0437\u043a\u043b\u0430\u0434",
+          "settings.my_seeding": "\u0420\u043e\u0437\u0434\u0430\u0447\u0430 (Seeding)",
+          "settings.admin_queue": "\u0427\u0435\u0440\u0433\u0430 \u0442\u0430 \u0437\u0430\u0433\u0430\u043b\u044c\u043d\u0438\u0439 \u0440\u043e\u0437\u043a\u043b\u0430\u0434",
+          "settings.admin_protocols": "BT / HTTP / FTP",
+          "settings.admin_users": "\u041f\u0440\u0430\u0432\u0430 \u0442\u0430 \u043b\u0456\u043c\u0456\u0442\u0438 \u043a\u043e\u0440\u0438\u0441\u0442\u0443\u0432\u0430\u0447\u0456\u0432",
+          "setup.choose_folder_title": "\u0412\u0438\u0431\u0435\u0440\u0456\u0442\u044c \u0442\u0435\u043a\u0443 \u0434\u043b\u044f \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u044c",
+          "setup.choose_folder_desc": "\u0421\u043b\u0443\u0436\u0431\u0430 \u0434\u043e\u043c\u0430\u0448\u043d\u0456\u0445 \u0442\u0435\u043a \u0432\u0438\u043c\u043a\u043d\u0435\u043d\u0430. \u0412\u0438\u0431\u0435\u0440\u0456\u0442\u044c \u0441\u043f\u0456\u043b\u044c\u043d\u0443 \u0442\u0435\u043a\u0443 \u0434\u043b\u044f \u0437\u0431\u0435\u0440\u0435\u0436\u0435\u043d\u043d\u044f \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0435\u043d\u044c:"
         }
       }
     },
     {
       "id": "puq-nas-app-example-cloud-workspace",
-      "updated_at": "2026-12-31T04:47:21Z",
+      "updated_at": "2026-12-31T17:06:36Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-cloud-workspace",
       "icons": {
         "package": "apps/puq-nas-app-example-cloud-workspace/assets/icon.svg",
@@ -1254,7 +1294,7 @@
     },
     {
       "id": "puq-nas-app-example-hello",
-      "updated_at": "2026-12-31T04:47:21Z",
+      "updated_at": "2026-12-31T17:06:36Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-hello",
       "icons": {
         "package": "apps/puq-nas-app-example-hello/assets/icon.svg",
@@ -1416,7 +1456,7 @@
     },
     {
       "id": "puq-nas-app-example-notes-stack",
-      "updated_at": "2026-12-31T04:47:21Z",
+      "updated_at": "2026-12-31T17:06:36Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-notes-stack",
       "icons": {
         "package": "apps/puq-nas-app-example-notes-stack/assets/icon.svg",
@@ -1543,7 +1583,7 @@
     },
     {
       "id": "puq-nas-app-example-port-probe",
-      "updated_at": "2026-12-31T04:47:21Z",
+      "updated_at": "2026-12-31T17:06:36Z",
       "source_url": "https://github.com/puqcloud/puq-nas-app-example-port-probe",
       "icons": {
         "package": "apps/puq-nas-app-example-port-probe/assets/icon.svg",

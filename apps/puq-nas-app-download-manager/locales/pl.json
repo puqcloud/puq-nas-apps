@@ -112,5 +112,16 @@
   "tray.pause_all": "Wstrzymaj wszystkie",
   "tray.resume_all": "Wznow wszystkie",
   "tray.no_active": "Brak aktywnych pobieran",
-  "empty.tasks": "No download tasks match the current filter."
+  "empty.tasks": "No download tasks match the current filter.",
+  "col.protocol": "Protokol",
+  "settings.personal_group": "Ustawienia osobiste",
+  "settings.admin_group": "Administracja",
+  "settings.my_location": "Folder pobierania",
+  "settings.my_schedule": "Predkosc i harmonogram",
+  "settings.my_seeding": "Udostepnianie (Seeding)",
+  "settings.admin_queue": "Kolejka i harmonogram",
+  "settings.admin_protocols": "BT / HTTP / FTP",
+  "settings.admin_users": "Uprawnienia i limity",
+  "setup.choose_folder_title": "Wybierz domyslny folder pobierania",
+  "setup.choose_folder_desc": "Usluga katalogu domowego jest wylaczona. Wybierz folder wspoldzielony do zapisu:"
 }

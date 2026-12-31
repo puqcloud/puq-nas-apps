@@ -112,5 +112,16 @@
   "tray.pause_all": "Tout suspendre",
   "tray.resume_all": "Tout reprendre",
   "tray.no_active": "Aucun telechargement actif",
-  "empty.tasks": "No download tasks match the current filter."
+  "empty.tasks": "No download tasks match the current filter.",
+  "col.protocol": "Protocole",
+  "settings.personal_group": "Parametres personnels",
+  "settings.admin_group": "Administration",
+  "settings.my_location": "Dossier de telechargement",
+  "settings.my_schedule": "Vitesse et planification",
+  "settings.my_seeding": "Partage (Seeding)",
+  "settings.admin_queue": "File d'attente et planification",
+  "settings.admin_protocols": "BT / HTTP / FTP",
+  "settings.admin_users": "Permissions et limites",
+  "setup.choose_folder_title": "Choisir le dossier par defaut",
+  "setup.choose_folder_desc": "Le dossier personnel est desactive. Selectionnez un dossier partage pour vos telechargements :"
 }

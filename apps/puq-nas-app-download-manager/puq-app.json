@@ -10,7 +10,7 @@
     "proprietary": false
   },
   "category": "Utilities",
-  "description": "Multi-protocol download manager for BitTorrent, magnet links, and HTTP/HTTPS/FTP/SFTP transfers with 7x24 speed schedules, user quotas, watched folders, auto-extraction, and search plugins.",
+  "description": "Multi-protocol download manager for BitTorrent, magnet links, and HTTP/HTTPS/FTP/SFTP transfers with 7x24 speed schedules, watched folders, auto-extraction, and search plugins.",
   "icon": "assets/icon.svg",
   "primary_service": "app",
   "execution_mode": "shared-service",
@@ -18,41 +18,15 @@
     {
       "id": "state",
       "label": "Application State & Database",
-      "description": "SQLite WAL database, encrypted credential vault, and search plugin manifests (SSD recommended).",
-      "container_path": "/puq/slots/state",
+      "description": "SQLite WAL database, encrypted credential vault, and torrent metadata.",
+      "container_path": "/var/lib/puq-download-manager",
       "tier_hint": "flash",
-      "required": true
-    },
-    {
-      "id": "staging",
-      "label": "Download Staging & Storage",
-      "description": "Temporary active downloads, default user download folders, and watched folders.",
-      "container_path": "/puq/slots/staging",
-      "tier_hint": "any",
       "required": true
     }
   ],
   "folder_access": {
-    "mount_user_home": false,
-    "mount_user_permitted_shares": false,
-    "shared_folders": [
-      {
-        "id": "downloads",
-        "label": "Downloads Share",
-        "description": "Optional read-write NAS shared folder for completed downloads.",
-        "container_path": "/puq/shares/downloads",
-        "mode": "rw",
-        "required": false
-      },
-      {
-        "id": "watch",
-        "label": "Watched Torrents Share",
-        "description": "Optional read-write NAS shared folder monitored for incoming .torrent files.",
-        "container_path": "/puq/shares/watch",
-        "mode": "rw",
-        "required": false
-      }
-    ]
+    "mount_user_home": true,
+    "mount_user_permitted_shares": true
   },
   "windows": [
     {
@@ -176,8 +150,8 @@
     "action_endpoint": "/api/v1/tray/action",
     "popover_url": "/tray/",
     "popover_size": {
-      "width": 320,
-      "height": 280
+      "width": 340,
+      "height": 300
     },
     "poll_interval_sec": 10,
     "default_window": "main"

@@ -112,5 +112,16 @@
   "tray.pause_all": "Alle pausieren",
   "tray.resume_all": "Alle fortsetzen",
   "tray.no_active": "Keine aktiven Downloads",
-  "empty.tasks": "No download tasks match the current filter."
+  "empty.tasks": "No download tasks match the current filter.",
+  "col.protocol": "Protokoll",
+  "settings.personal_group": "Persoenliche Einstellungen",
+  "settings.admin_group": "Administration",
+  "settings.my_location": "Download-Ordner",
+  "settings.my_schedule": "Tempo & Zeitplan",
+  "settings.my_seeding": "Seeding",
+  "settings.admin_queue": "Warteschlange & Zeitplan",
+  "settings.admin_protocols": "BT / HTTP / FTP",
+  "settings.admin_users": "Benutzerrechte & Limits",
+  "setup.choose_folder_title": "Standard-Download-Ordner waehlen",
+  "setup.choose_folder_desc": "Der Benutzer-Home-Dienst ist deaktiviert. Waehlen Sie einen freigegebenen Ordner fuer Downloads:"
 }
